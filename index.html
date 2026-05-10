@@ -265,7 +265,7 @@
 
   .section-label {
     font-family: 'Share Tech Mono', monospace;
-    font-size: 10px;
+    font-size: 13px;
     letter-spacing: 4px;
     color: var(--gold);
     text-transform: uppercase;
@@ -283,7 +283,7 @@
   }
 
   .section-desc {
-    font-size: 14px;
+    font-size: 17px;
     color: var(--dim2);
     letter-spacing: 0.5px;
   }
@@ -338,7 +338,7 @@
 
   .game-tag {
     font-family: 'Share Tech Mono', monospace;
-    font-size: 10px;
+    font-size: 13px;
     letter-spacing: 2px;
     color: var(--dim2);
   }
@@ -406,9 +406,9 @@
 
   .card-badge {
     font-family: 'Share Tech Mono', monospace;
-    font-size: 9px;
+    font-size: 11px;
     letter-spacing: 1.5px;
-    padding: 3px 9px;
+    padding: 4px 11px;
     text-transform: uppercase;
     flex-shrink: 0;
   }
@@ -418,9 +418,9 @@
   .badge-advanced { background: rgba(200,168,75,0.1); color: var(--gold); border: 1px solid rgba(200,168,75,0.3); }
 
   .card-icon {
-    font-size: 20px;
+    font-size: 24px;
     flex-shrink: 0;
-    opacity: 0.7;
+    opacity: 0.8;
   }
 
   .card-body {
@@ -442,9 +442,9 @@
   }
 
   .card-desc {
-    font-size: 13.5px;
+    font-size: 15px;
     line-height: 1.7;
-    color: #8a8278;
+    color: #b0a898;
     flex: 1;
     margin-bottom: 20px;
   }
@@ -465,9 +465,9 @@
 
   .card-tag {
     font-family: 'Share Tech Mono', monospace;
-    font-size: 9px;
+    font-size: 11px;
     letter-spacing: 1px;
-    padding: 2px 7px;
+    padding: 3px 9px;
     background: var(--panel2);
     color: var(--dim2);
     border: 1px solid var(--border2);
@@ -487,7 +487,71 @@
     transform: translateX(0);
   }
 
-  /* Placeholder/coming soon card */
+  /* ── AI SOURCE BANNER ── */
+  .ai-source {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 7px 12px;
+    margin-bottom: 14px;
+    border-left: 3px solid;
+  }
+
+  .ai-source-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    animation: pulse 2.5s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50%       { opacity: 0.5; transform: scale(0.7); }
+  }
+
+  .ai-source-claude {
+    color: var(--teal);
+    background: rgba(78,205,196,0.08);
+    border-left-color: var(--teal);
+  }
+
+  .ai-source-claude .ai-source-dot { background: var(--teal); }
+
+  .ai-source-gemini {
+    color: #8ab4f8;
+    background: rgba(138,180,248,0.08);
+    border-left-color: #8ab4f8;
+  }
+
+  .ai-source-gemini .ai-source-dot { background: #8ab4f8; }
+
+  /* ── GEMINI CARD VARIANT ── */
+  .guide-card-gemini:hover {
+    border-color: rgba(138,180,248,0.5) !important;
+  }
+
+  .guide-card-gemini:hover::before {
+    background: linear-gradient(to right, #8ab4f8, transparent) !important;
+  }
+
+  .guide-card-gemini:hover::after {
+    background: radial-gradient(ellipse at top left, rgba(138,180,248,0.05) 0%, transparent 60%) !important;
+  }
+
+  .card-arrow-gemini { color: #8ab4f8; }
+
+  .badge-gemini {
+    background: rgba(138,180,248,0.1);
+    color: #8ab4f8;
+    border: 1px solid rgba(138,180,248,0.3);
+  }
+
+  /* ── CARD TAG (bigger) ── */
   .guide-card.coming-soon {
     opacity: 0.45;
     pointer-events: none;
@@ -497,7 +561,7 @@
 
   .coming-label {
     font-family: 'Share Tech Mono', monospace;
-    font-size: 9px;
+    font-size: 11px;
     letter-spacing: 2px;
     color: var(--dim);
     padding: 3px 9px;
@@ -618,7 +682,10 @@
             <span class="card-icon">🚀</span>
           </div>
           <div class="card-body">
-            <div style="font-family:'Share Tech Mono',monospace; font-size:9px; letter-spacing:2px; color:var(--teal); margin-bottom:8px; text-transform:uppercase;">Claude · Anthropic</div>
+            <div class="ai-source ai-source-claude">
+              <span class="ai-source-dot"></span>
+              Claude &mdash; Anthropic
+            </div>
             <div class="card-title">Guardian Quick Start Guide</div>
             <div class="card-desc">Everything two new players need to jump in and play together. Covers the Director, navigation, quests, fireteams, and a full step-by-step mission walkthrough with Xbox controls.</div>
             <div class="card-meta">
@@ -634,13 +701,16 @@
         </a>
 
         <!-- Guide 2: Gemini Co-Op -->
-        <a class="guide-card" href="destiny2-gemini-guide.html" style="border-color: var(--border); --hover-border: rgba(138,180,248,0.5);">
+        <a class="guide-card guide-card-gemini" href="destiny2-gemini-guide.html">
           <div class="card-top">
-            <span class="card-badge" style="background:rgba(138,180,248,0.1); color:#8ab4f8; border:1px solid rgba(138,180,248,0.3);">Beginner</span>
+            <span class="card-badge badge-gemini">Beginner</span>
             <span class="card-icon">🌐</span>
           </div>
           <div class="card-body">
-            <div style="font-family:'Share Tech Mono',monospace; font-size:9px; letter-spacing:2px; color:#8ab4f8; margin-bottom:8px; text-transform:uppercase;">Gemini · Google</div>
+            <div class="ai-source ai-source-gemini">
+              <span class="ai-source-dot"></span>
+              Gemini &mdash; Google
+            </div>
             <div class="card-title">D2 Co-Op Quickstart Guide</div>
             <div class="card-desc">Google Gemini's take on the same question — fireteams, shared quest progress, navigation, a step-by-step mission walkthrough, and what to prioritise first.</div>
             <div class="card-meta">
@@ -650,7 +720,7 @@
                 <span class="card-tag">Navigation</span>
                 <span class="card-tag">Quests</span>
               </div>
-              <span class="card-arrow" style="color:#8ab4f8;">→</span>
+              <span class="card-arrow card-arrow-gemini">→</span>
             </div>
           </div>
         </a>
