@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Destiny 2 Co-Op Guide — Google Gemini</title>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&family=Exo+2:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+  :root {
+    --gold: #c8a84b;
+    --gold-light: #e8c96a;
+    --teal: #4ecdc4;
+    --white: #e8e4d9;
+    --dim: #6a6258;
+    --dim2: #9a9080;
+    --bg: #080b10;
+    --panel: #0d1118;
+    --panel2: #111820;
+    --border: #1e2a38;
+    --border2: #2a3848;
+    --blue: #5ba3d9;
+    --green: #6bcf7f;
+    --red: #e05a44;
+    /* Gemini brand accent — subtle blue-purple */
+    --gemini: #8ab4f8;
+    --gemini-dim: rgba(138,180,248,0.1);
+    --gemini-border: rgba(138,180,248,0.25);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: 'Exo 2', sans-serif;
+    font-weight: 300;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── STARFIELD ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      radial-gradient(1px 1px at 8%  12%, rgba(255,255,255,0.45) 0%, transparent 100%),
+      radial-gradient(1px 1px at 20% 80%, rgba(138,180,248,0.35) 0%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 35% 30%, rgba(255,255,255,0.3) 0%, transparent 100%),
+      radial-gradient(1px 1px at 55% 65%, rgba(78,205,196,0.25) 0%, transparent 100%),
+      radial-gradient(1px 1px at 72% 18%, rgba(255,255,255,0.3) 0%, transparent 100%),
+      radial-gradient(2px 2px at 85% 50%, rgba(138,180,248,0.2) 0%, transparent 100%),
+      radial-gradient(1px 1px at 92% 85%, rgba(255,255,255,0.25) 0%, transparent 100%),
+      radial-gradient(1px 1px at 15% 55%, rgba(200,168,75,0.2) 0%, transparent 100%),
+      radial-gradient(1px 1px at 63% 40%, rgba(255,255,255,0.2) 0%, transparent 100%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  body::after {
+    content: '';
+    position: fixed;
+    top: -50%; left: -50%;
+    width: 200%; height: 200%;
+    background: linear-gradient(115deg, transparent 40%, rgba(138,180,248,0.012) 50%, transparent 60%);
+    animation: sweep 14s ease-in-out infinite alternate;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  @keyframes sweep {
+    0%   { transform: translateX(-10%) translateY(-10%); }
+    100% { transform: translateX(10%)  translateY(10%); }
+  }
+
+  /* ── LAYOUT ── */
+  .layout {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    min-height: 100vh;
+  }
+
+  /* ── SIDEBAR ── */
+  .sidebar {
+    width: 240px;
+    flex-shrink: 0;
+    background: rgba(10,14,22,0.95);
+    border-right: 1px solid var(--border2);
+    position: fixed;
+    top: 0; left: 0; bottom: 0;
+    overflow-y: auto;
+    padding: 32px 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .sidebar-brand {
+    padding: 0 24px 28px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .sidebar-title {
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 20px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gemini);
+    line-height: 1.1;
+    margin-bottom: 4px;
+  }
+
+  .sidebar-sub {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: var(--dim2);
+    text-transform: uppercase;
+  }
+
+  .sidebar-ai-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 10px;
+    padding: 4px 10px;
+    background: var(--gemini-dim);
+    border: 1px solid var(--gemini-border);
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    color: var(--gemini);
+    text-transform: uppercase;
+  }
+
+  .sidebar-nav {
+    padding: 20px 0;
+    flex: 1;
+  }
+
+  .sidebar-nav a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 24px;
+    font-size: 13px;
+    color: var(--dim2);
+    text-decoration: none;
+    letter-spacing: 0.5px;
+    transition: color 0.2s, background 0.2s;
+    border-left: 2px solid transparent;
+  }
+
+  .sidebar-nav a:hover {
+    color: var(--white);
+    background: rgba(138,180,248,0.05);
+    border-left-color: var(--gemini);
+  }
+
+  .sidebar-back {
+    padding: 20px 24px 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .sidebar-back a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--dim);
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .sidebar-back a:hover { color: var(--gold); }
+
+  /* ── MAIN ── */
+  .main {
+    margin-left: 240px;
+    flex: 1;
+    padding: 60px 48px 100px;
+    max-width: 900px;
+  }
+
+  /* ── PAGE HEADER ── */
+  .page-header {
+    margin-bottom: 60px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid var(--border2);
+    position: relative;
+  }
+
+  .page-header::after {
+    content: '';
+    position: absolute;
+    bottom: -1px; left: 0;
+    width: 80px; height: 1px;
+    background: var(--gemini);
+  }
+
+  .page-header-eyebrow {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: var(--gemini);
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+
+  .page-header h1 {
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: clamp(32px, 5vw, 52px);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--white);
+    line-height: 1;
+    margin-bottom: 12px;
+  }
+
+  .page-header-desc {
+    font-size: 15px;
+    line-height: 1.75;
+    color: var(--dim2);
+    max-width: 600px;
+  }
+
+  /* ── SECTION ── */
+  .section {
+    margin-bottom: 72px;
+    animation: fadeInUp 0.6s ease both;
+  }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+  }
+
+  .section-header::after {
+    content: '';
+    position: absolute;
+    bottom: -1px; left: 0;
+    width: 60px; height: 1px;
+    background: var(--gemini);
+  }
+
+  .section-icon {
+    width: 36px; height: 36px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    background: var(--gemini-dim);
+    border: 1px solid var(--gemini-border);
+    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+    flex-shrink: 0;
+  }
+
+  .section-title-wrap {}
+
+  .section-num {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: var(--dim);
+    text-transform: uppercase;
+    margin-bottom: 2px;
+  }
+
+  .section-title {
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 22px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--white);
+  }
+
+  /* ── CARD ── */
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-left: 2px solid var(--gemini);
+    padding: 24px 28px;
+    position: relative;
+    margin-bottom: 12px;
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(to right, var(--gemini), transparent);
+    opacity: 0.5;
+  }
+
+  .card p { font-size: 14.5px; line-height: 1.8; color: #c0b8a8; margin-bottom: 10px; }
+  .card p:last-child { margin-bottom: 0; }
+  .card strong { color: var(--white); font-weight: 600; }
+  .card em { color: var(--gemini); font-style: normal; }
+
+  /* ── TWO COL ── */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+  @media (max-width: 700px) {
+    .two-col { grid-template-columns: 1fr; }
+    .sidebar { display: none; }
+    .main { margin-left: 0; padding: 32px 20px 60px; }
+  }
+
+  .two-card {
+    background: var(--panel2);
+    border: 1px solid var(--border);
+    padding: 20px;
+  }
+
+  .two-card-title {
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  .two-card-body { font-size: 13.5px; line-height: 1.7; color: #9a9080; }
+  .two-card-body strong { color: var(--white); font-weight: 600; }
+
+  .two-card ul { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+  .two-card li { display: flex; gap: 10px; align-items: flex-start; font-size: 13.5px; line-height: 1.65; color: #9a9080; }
+  .two-card li::before { content: '→'; color: var(--gemini); flex-shrink: 0; font-family: 'Share Tech Mono', monospace; font-size: 11px; padding-top: 2px; }
+  .two-card li strong { color: var(--white); font-weight: 600; }
+
+  /* ── ALERT ── */
+  .alert {
+    display: flex; gap: 14px; padding: 14px 18px;
+    border: 1px solid; margin: 12px 0; align-items: flex-start;
+  }
+
+  .alert-info { border-color: var(--gemini-border); background: var(--gemini-dim); }
+  .alert-warn { border-color: rgba(200,168,75,0.35); background: rgba(200,168,75,0.06); }
+  .alert-icon { font-size: 15px; flex-shrink: 0; padding-top: 1px; }
+  .alert-text { font-size: 13.5px; line-height: 1.65; color: #b0a898; }
+  .alert-text strong { color: var(--white); }
+
+  /* ── TABS ── */
+  .tabs-wrapper { background: var(--panel); border: 1px solid var(--border); overflow: hidden; }
+
+  .tabs-nav {
+    display: flex;
+    border-bottom: 1px solid var(--border);
+    background: rgba(0,0,0,0.2);
+  }
+
+  .tab-btn {
+    flex: 1;
+    padding: 12px 16px;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--dim2);
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    cursor: pointer;
+    transition: color 0.2s, border-color 0.2s, background 0.2s;
+  }
+
+  .tab-btn:not(:last-child) { border-right: 1px solid var(--border); }
+  .tab-btn:hover { color: var(--white); background: rgba(138,180,248,0.04); }
+  .tab-btn.active { color: var(--gemini); border-bottom-color: var(--gemini); background: rgba(138,180,248,0.06); }
+
+  .tabs-body { padding: 24px 28px; }
+
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  .tab-panel h3 {
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 18px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--white);
+    margin-bottom: 12px;
+  }
+
+  .tab-panel p { font-size: 14px; line-height: 1.75; color: #a8a090; margin-bottom: 10px; }
+  .tab-panel p:last-child { margin-bottom: 0; }
+  .tab-panel strong { color: var(--white); font-weight: 600; }
+
+  /* ── STEPPER ── */
+  .stepper { display: flex; gap: 0; }
+
+  .stepper-nav {
+    width: 180px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    border-right: 2px solid var(--border2);
+    position: relative;
+  }
+
+  .stepper-nav::after {
+    content: '';
+    position: absolute;
+    right: -2px; top: 0;
+    width: 2px; height: 0;
+    background: var(--gemini);
+    transition: height 0.4s ease;
+  }
+
+  .step-btn {
+    text-align: left;
+    padding: 14px 18px;
+    background: none;
+    border: none;
+    border-left: 2px solid transparent;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+    margin-left: -2px;
+  }
+
+  .step-btn:hover { background: rgba(138,180,248,0.04); }
+
+  .step-btn.active {
+    border-left-color: var(--gemini);
+    background: rgba(138,180,248,0.06);
+  }
+
+  .step-btn-num {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--gemini);
+    margin-bottom: 3px;
+  }
+
+  .step-btn-label {
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: 1px;
+    color: var(--dim2);
+    text-transform: uppercase;
+  }
+
+  .step-btn.active .step-btn-label { color: var(--white); }
+
+  .stepper-body {
+    flex: 1;
+    padding: 24px 28px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-left: none;
+    min-height: 200px;
+  }
+
+  .step-panel { display: none; }
+  .step-panel.active { display: block; }
+
+  .step-panel h3 {
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 20px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gemini);
+    margin-bottom: 16px;
+  }
+
+  .step-panel ol { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+  .step-panel ol li { display: flex; gap: 12px; font-size: 14px; line-height: 1.72; color: #b0a898; }
+  .step-num-badge {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    color: var(--gemini);
+    background: var(--gemini-dim);
+    border: 1px solid var(--gemini-border);
+    padding: 1px 7px;
+    flex-shrink: 0;
+    height: fit-content;
+    margin-top: 2px;
+  }
+  .step-panel strong { color: var(--white); font-weight: 600; }
+
+  /* ── CHART ── */
+  .chart-wrap {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+
+  .chart-desc { flex: 1; min-width: 200px; }
+  .chart-desc p { font-size: 14px; line-height: 1.75; color: #9a9080; }
+  .chart-desc strong { color: var(--white); }
+
+  .chart-container {
+    position: relative;
+    width: 220px;
+    height: 220px;
+    flex-shrink: 0;
+  }
+
+  /* ── PRIORITY LIST ── */
+  .priority-list { display: flex; flex-direction: column; gap: 8px; }
+
+  .pq-item { display: flex; align-items: flex-start; gap: 16px; background: var(--panel2); border: 1px solid var(--border); padding: 18px 20px; }
+
+  .pq-order {
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 28px;
+    color: rgba(138,180,248,0.25);
+    line-height: 1;
+    flex-shrink: 0;
+    min-width: 28px;
+    padding-top: 2px;
+  }
+
+  .pq-name {
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--white);
+    margin-bottom: 6px;
+  }
+
+  .pq-desc { font-size: 13.5px; line-height: 1.65; color: #8a8278; }
+
+  /* ── BACK LINK ── */
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--dim);
+    text-decoration: none;
+    text-transform: uppercase;
+    margin-bottom: 40px;
+    transition: color 0.2s;
+  }
+
+  .back-link:hover { color: var(--gold); }
+
+  /* ── FOOTER ── */
+  .footer {
+    margin-top: 80px;
+    padding-top: 32px;
+    border-top: 1px solid var(--border);
+    text-align: center;
+  }
+
+  .footer p {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--dim);
+    line-height: 2;
+  }
+</style>
+</head>
+<body>
+
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <nav class="sidebar">
+    <div class="sidebar-brand">
+      <div class="sidebar-title">D2 Co-Op<br>Guide</div>
+      <div class="sidebar-sub">Destiny 2 · Xbox · Co-Op</div>
+      <div class="sidebar-ai-badge">
+        <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
+          <circle cx="5" cy="5" r="4" stroke="#8ab4f8" stroke-width="1"/>
+          <circle cx="5" cy="5" r="2" fill="#8ab4f8" opacity="0.5"/>
+        </svg>
+        Google Gemini
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="#welcome">👋 Welcome</a>
+      <a href="#fireteams">👥 Fireteams & Progress</a>
+      <a href="#navigation">🗺️ How to Find Things</a>
+      <a href="#walkthrough">🎯 Step-by-Step Quest</a>
+      <a href="#priorities">⭐ What to Play First</a>
+    </nav>
+    <div class="sidebar-back">
+      <a href="index.html">← Back to All Guides</a>
+    </div>
+  </nav>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <a class="back-link" href="index.html">← All Guides</a>
+
+    <!-- PAGE HEADER -->
+    <div class="page-header">
+      <div class="page-header-eyebrow">// Google Gemini · Destiny 2 Co-Op Guide //</div>
+      <h1>Eyes Up,<br>Guardian</h1>
+      <p class="page-header-desc">A plain-English guide to playing Destiny 2 with a friend — covering fireteams, navigation, quest walkthrough, and what to prioritise first. Written by Google Gemini.</p>
+    </div>
+
+    <!-- 01: WELCOME -->
+    <section class="section" id="welcome">
+      <div class="section-header">
+        <div class="section-icon">👋</div>
+        <div class="section-title-wrap">
+          <div class="section-num">01 — Overview</div>
+          <div class="section-title">What This Guide Covers</div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:20px;">
+        <p>Welcome to Destiny 2! It can be incredibly confusing at first. This guide strips away the hardcore stats, builds, and lore — focusing purely on <strong>how to get you and your friend into the same game, following the same objective, and shooting the same aliens.</strong></p>
+      </div>
+
+      <div class="chart-wrap" style="background:var(--panel); border:1px solid var(--border); padding:24px 28px;">
+        <div class="chart-desc">
+          <div style="font-family:'Rajdhani',sans-serif; font-weight:700; font-size:16px; letter-spacing:1.5px; text-transform:uppercase; color:var(--white); margin-bottom:10px;">Expectation vs Reality</div>
+          <p>Don't worry if you feel lost in menus at first. Once you learn the basic loop of <strong>"Track Quest → Follow Marker → Shoot"</strong>, the game flows naturally. Here's roughly what your first few hours will look like by activity.</p>
+        </div>
+        <div class="chart-container">
+          <canvas id="expectationsChart"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02: FIRETEAMS -->
+    <section class="section" id="fireteams">
+      <div class="section-header">
+        <div class="section-icon">👥</div>
+        <div class="section-title-wrap">
+          <div class="section-num">02 — Co-Op</div>
+          <div class="section-title">Fireteams & Shared Progress</div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:16px;">
+        <p>You play together by forming a <strong>Fireteam</strong> — one person invites the other. But how does progress work? It depends on the type of activity.</p>
+      </div>
+
+      <div class="two-col">
+        <div class="two-card" style="border-top: 2px solid var(--gemini);">
+          <div class="two-card-title" style="color:var(--gemini);">📖 Story Missions & Campaigns</div>
+          <div class="two-card-body">
+            <strong>Rule of thumb:</strong> You must be on the <em style="color:var(--gemini);font-style:normal;">exact same step</em> of the quest.
+            <ul>
+              <li>If you're both on Step 2 of 5, completing the mission counts for <strong>both</strong> of you — regardless of who is Fireteam Leader.</li>
+              <li>If you're on Step 2 and your friend is on Step 3, only your friend gets progress if you do their mission. You'll just be "helping" them.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="two-card" style="border-top: 2px solid var(--border2);">
+          <div class="two-card-title" style="color:var(--dim2);">🗒️ Bounties & General Objectives</div>
+          <div class="two-card-body">
+            <strong>Rule of thumb:</strong> Read the objective carefully.
+            <ul>
+              <li>"Defeat 50 Vex" — kills your friend makes while near you usually count toward your progress too.</li>
+              <li>"Collect 10 Spinmetal Leaves" — you each have to pick up your own materials.</li>
+              <li>Whose Fireteam you're on doesn't matter for these — you both track your own stats.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03: NAVIGATION -->
+    <section class="section" id="navigation">
+      <div class="section-header">
+        <div class="section-icon">🗺️</div>
+        <div class="section-title-wrap">
+          <div class="section-num">03 — Navigation</div>
+          <div class="section-title">How to Find Things</div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:16px;">
+        <p>The game uses a menu called the <strong>Director</strong>. Press the <strong>Menu button (☰)</strong> on your Xbox controller to open it. Here's how to use it across three key areas:</p>
+      </div>
+
+      <div class="tabs-wrapper">
+        <div class="tabs-nav">
+          <button class="tab-btn active" data-target="tab-quests">1. Quests Tab</button>
+          <button class="tab-btn" data-target="tab-destinations">2. Destinations Tab</button>
+          <button class="tab-btn" data-target="tab-ghost">3. Ghost Nav</button>
+        </div>
+        <div class="tabs-body">
+          <div id="tab-quests" class="tab-panel active">
+            <h3>Tracking Your Objective</h3>
+            <p>Navigate to the <strong>Quests tab</strong> at the top of the Director. This holds all your active missions and quest steps.</p>
+            <div class="alert alert-info">
+              <div class="alert-icon">⭐</div>
+              <div class="alert-text"><strong>Crucial step:</strong> Hover over the quest you want and press <strong>A</strong> to <strong>Track</strong> it. This places a marker on it and tells the game to show you where to go. You can only track one main quest at a time.</div>
+            </div>
+          </div>
+          <div id="tab-destinations" class="tab-panel">
+            <h3>Finding the Planet</h3>
+            <p>Switch to the <strong>Destinations tab</strong>. This is the map of the solar system — every planet and location you can travel to.</p>
+            <p>Look for a <strong>green diamond symbol</strong> floating above a planet — that means your tracked quest is located there. Click on that planet to open its surface map.</p>
+            <p>On the surface map, look for the same marker. If it's near a fast-travel point (downward arrow icon), select it to fly there. If it's on a specific mission banner, select the banner to launch it directly.</p>
+          </div>
+          <div id="tab-ghost" class="tab-panel">
+            <h3>Following the Waypoint</h3>
+            <p>Once you land on a planet, you might not immediately know which direction to walk.</p>
+            <div class="alert alert-info">
+              <div class="alert-icon">💡</div>
+              <div class="alert-text"><strong>The magic move:</strong> Briefly press the <strong>View button (⧉)</strong> to pull out your Ghost. Look around your screen — you'll see a <strong>white or green diamond icon</strong> indicating exactly where you need to go. Follow it!</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04: WALKTHROUGH -->
+    <section class="section" id="walkthrough">
+      <div class="section-header">
+        <div class="section-icon">🎯</div>
+        <div class="section-title-wrap">
+          <div class="section-num">04 — Walkthrough</div>
+          <div class="section-title">Step-by-Step Example Quest</div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:16px;">
+        <p>Let's walk through exactly what you and your friend will do from start to finish for a standard mission — using the very first quest as the example.</p>
+      </div>
+
+      <div class="stepper">
+        <div class="stepper-nav">
+          <button class="step-btn active" data-target="step-1">
+            <div class="step-btn-num">STEP 01</div>
+            <div class="step-btn-label">Group Up & Track</div>
+          </button>
+          <button class="step-btn" data-target="step-2">
+            <div class="step-btn-num">STEP 02</div>
+            <div class="step-btn-label">Find Location</div>
+          </button>
+          <button class="step-btn" data-target="step-3">
+            <div class="step-btn-num">STEP 03</div>
+            <div class="step-btn-label">On the Ground</div>
+          </button>
+          <button class="step-btn" data-target="step-4">
+            <div class="step-btn-num">STEP 04</div>
+            <div class="step-btn-label">Mission End</div>
+          </button>
+        </div>
+        <div class="stepper-body">
+          <div id="step-1" class="step-panel active">
+            <h3>Group Up & Track</h3>
+            <ol>
+              <li><span class="step-num-badge">1</span>One of you opens the Roster menu and invites the other to the Fireteam. Wait until you see your friend's ship next to yours in Orbit.</li>
+              <li><span class="step-num-badge">2</span><strong>Communicate!</strong> Agree on which quest you're doing — e.g. "Let's do A Guardian Rises."</li>
+              <li><span class="step-num-badge">3</span>Both of you open the Director, go to the Quests tab, find the quest, and press <strong>A to Track</strong> it.</li>
+            </ol>
+          </div>
+          <div id="step-2" class="step-panel">
+            <h3>Find the Location</h3>
+            <ol>
+              <li><span class="step-num-badge">1</span>The Fireteam Leader opens the Destinations map in the Director.</li>
+              <li><span class="step-num-badge">2</span>The Leader looks for the green quest marker — for this example, it's on the <strong>Cosmodrome</strong> (Earth).</li>
+              <li><span class="step-num-badge">3</span>The Leader selects the nearest landing zone and presses <strong>Launch</strong>. Both ships fly there together automatically.</li>
+            </ol>
+          </div>
+          <div id="step-3" class="step-panel">
+            <h3>Boots on the Ground</h3>
+            <ol>
+              <li><span class="step-num-badge">1</span>You spawn in. Pull out your Ghost (View button) and look around for the waypoint marker.</li>
+              <li><span class="step-num-badge">2</span>You see a white/green diamond 150 metres away. You both run toward it.</li>
+              <li><span class="step-num-badge">3</span>As you reach each waypoint it updates — it might say "Defeat Fallen" or "Interact with terminal." Do whatever the objective text on screen says.</li>
+            </ol>
+          </div>
+          <div id="step-4" class="step-panel">
+            <h3>Mission End</h3>
+            <ol>
+              <li><span class="step-num-badge">1</span>After killing the final boss or completing the final objective — wait. Don't immediately leave.</li>
+              <li><span class="step-num-badge">2</span>Look for a <strong>chest to spawn</strong> — walk up and press A to open it for loot.</li>
+              <li><span class="step-num-badge">3</span>Wait for <strong>"Mission Complete"</strong> to appear. A countdown timer will usually start (e.g. 30 seconds).</li>
+              <li><span class="step-num-badge">4</span>The Fireteam Leader can hold <strong>Y</strong> to return everyone to Orbit, or wait for the timer. Then check your Quests tab for the next step!</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05: PRIORITIES -->
+    <section class="section" id="priorities">
+      <div class="section-header">
+        <div class="section-icon">⭐</div>
+        <div class="section-title-wrap">
+          <div class="section-num">05 — Priorities</div>
+          <div class="section-title">What to Play First</div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:16px;">
+        <p>When you start, the game throws a lot at you. Ignore the confusing side stuff and focus on this order to play together smoothly:</p>
+      </div>
+
+      <div class="priority-list">
+        <div class="pq-item">
+          <div class="pq-order">1</div>
+          <div>
+            <div class="pq-name">"A Guardian Rises" Questline</div>
+            <div class="pq-desc">The mandatory tutorial in the Cosmodrome. You have to do the very first mission solo, but you can group up immediately after meeting an NPC named <strong>Shaw Han</strong>. Finish this entire questline before anything else.</div>
+          </div>
+        </div>
+        <div class="pq-item">
+          <div class="pq-order">2</div>
+          <div>
+            <div class="pq-name">Main Expansion Campaigns</div>
+            <div class="pq-desc">Look for quests with a specific shield icon. If you own campaigns like <strong>Lightfall</strong>, <strong>The Final Shape</strong>, or <strong>The Witch Queen</strong>, do these next. They provide a linear, fun co-op story experience.</div>
+          </div>
+        </div>
+        <div class="pq-item">
+          <div class="pq-order">3</div>
+          <div>
+            <div class="pq-name">Vanguard Ops (Strikes)</div>
+            <div class="pq-desc">Found in the Vanguard node on the Destinations map. These are 10–15 minute repeatable co-op missions — fantastic for low-stress shooting and getting new gear with your friend once the story gets demanding.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="alert alert-warn" style="margin-top:16px;">
+        <div class="alert-icon">⚠️</div>
+        <div class="alert-text"><strong>Skip for now:</strong> Crucible (PvP) and Raids. Both are brilliant eventually, but brutal for newcomers. Come back to them once you're comfortable with your abilities and loadout.</div>
+      </div>
+    </section>
+
+    <div class="footer">
+      <p>// Guide content generated by Google Gemini · Styled for Alex's Gaming Guides //</p>
+      <p><a href="index.html" style="color:var(--dim); text-decoration:none; letter-spacing:2px; font-size:10px;">← BACK TO ALL GUIDES</a></p>
+    </div>
+
+  </main>
+</div>
+
+<script>
+  // Chart
+  const ctx = document.getElementById('expectationsChart').getContext('2d');
+  new Chart(ctx, {
+    type: 'doughnut',
+    data: {
+      labels: ['Shooting Aliens Together', 'Following Map Waypoints', 'Checking Inventory/Loot'],
+      datasets: [{
+        data: [65, 20, 15],
+        backgroundColor: ['#8ab4f8', '#2a3848', '#1e2a38'],
+        borderWidth: 2,
+        borderColor: '#080b10',
+        hoverOffset: 6
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: {
+          position: 'bottom',
+          labels: {
+            color: '#9a9080',
+            font: { family: "'Exo 2', sans-serif", size: 11 },
+            padding: 12,
+            boxWidth: 12
+          }
+        },
+        tooltip: {
+          backgroundColor: '#0d1118',
+          borderColor: '#2a3848',
+          borderWidth: 1,
+          titleColor: '#e8e4d9',
+          bodyColor: '#9a9080',
+          callbacks: {
+            label: ctx => ' ' + ctx.label + ': ' + ctx.raw + '% of your time'
+          }
+        }
+      },
+      cutout: '68%'
+    }
+  });
+
+  // Tabs
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(btn.dataset.target).classList.add('active');
+    });
+  });
+
+  // Stepper
+  document.querySelectorAll('.step-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.step-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.step-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(btn.dataset.target).classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>

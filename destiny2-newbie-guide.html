@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Destiny 2 — Guardian Quick Start Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&family=Exo+2:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #c8a84b;
+    --gold-light: #e8c96a;
+    --teal: #4ecdc4;
+    --white: #e8e4d9;
+    --dim: #9a9080;
+    --bg: #0a0d12;
+    --panel: #0f1319;
+    --panel2: #141a22;
+    --border: #2a3240;
+    --red: #e05a44;
+    --blue: #5ba3d9;
+    --green: #6bcf7f;
+    --xbox-green: #107c10;
+    --xbox-green-light: #52b043;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: 'Exo 2', sans-serif;
+    font-weight: 300;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      radial-gradient(1px 1px at 20% 30%, rgba(200,168,75,0.3) 0%, transparent 100%),
+      radial-gradient(1px 1px at 80% 10%, rgba(255,255,255,0.2) 0%, transparent 100%),
+      radial-gradient(1px 1px at 50% 70%, rgba(78,205,196,0.2) 0%, transparent 100%),
+      radial-gradient(1px 1px at 10% 80%, rgba(255,255,255,0.15) 0%, transparent 100%),
+      radial-gradient(1px 1px at 90% 60%, rgba(200,168,75,0.2) 0%, transparent 100%),
+      radial-gradient(2px 2px at 35% 15%, rgba(255,255,255,0.1) 0%, transparent 100%),
+      radial-gradient(1px 1px at 65% 45%, rgba(78,205,196,0.15) 0%, transparent 100%),
+      radial-gradient(1px 1px at 15% 55%, rgba(255,255,255,0.1) 0%, transparent 100%);
+    pointer-events: none;
+    z-index: 0;
+  }
+  body::after {
+    content: '';
+    position: fixed;
+    top: -50%; left: -50%;
+    width: 200%; height: 200%;
+    background: linear-gradient(115deg, transparent 40%, rgba(200,168,75,0.015) 50%, transparent 60%);
+    animation: sweep 12s ease-in-out infinite alternate;
+    pointer-events: none;
+    z-index: 0;
+  }
+  @keyframes sweep {
+    0% { transform: translateX(-10%) translateY(-10%); }
+    100% { transform: translateX(10%) translateY(10%); }
+  }
+  .container {
+    position: relative;
+    z-index: 1;
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 40px 20px 80px;
+  }
+
+  /* HEADER */
+  .header { text-align: center; padding: 60px 0 50px; animation: fadeInDown 0.8s ease both; }
+  @keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .header-eyebrow {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px; letter-spacing: 4px;
+    color: var(--teal); text-transform: uppercase; margin-bottom: 16px;
+  }
+  .header h1 {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: clamp(36px, 7vw, 64px);
+    font-weight: 700; letter-spacing: 3px;
+    text-transform: uppercase; line-height: 1;
+    color: var(--white); margin-bottom: 8px;
+  }
+  .header h1 span { color: var(--gold); }
+  .header-sub { font-size: 14px; color: var(--dim); letter-spacing: 2px; text-transform: uppercase; margin-top: 12px; }
+  .xbox-badge {
+    display: inline-flex; align-items: center; gap: 8px; margin-top: 18px;
+    background: rgba(16,124,16,0.15); border: 1px solid rgba(82,176,67,0.4);
+    padding: 6px 16px; font-family: 'Share Tech Mono', monospace;
+    font-size: 11px; letter-spacing: 2px; color: var(--xbox-green-light);
+  }
+
+  /* DIVIDER */
+  .divider { display: flex; align-items: center; gap: 12px; margin: 0 auto 50px; max-width: 400px; }
+  .divider-line { flex: 1; height: 1px; background: linear-gradient(to right, transparent, var(--gold), transparent); }
+  .divider-diamond { width: 8px; height: 8px; background: var(--gold); transform: rotate(45deg); flex-shrink: 0; }
+
+  /* SECTION */
+  .section { margin-bottom: 36px; animation: fadeInUp 0.6s ease both; }
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .section:nth-child(1) { animation-delay: 0.05s; }
+  .section:nth-child(2) { animation-delay: 0.1s; }
+  .section:nth-child(3) { animation-delay: 0.15s; }
+  .section:nth-child(4) { animation-delay: 0.2s; }
+  .section:nth-child(5) { animation-delay: 0.25s; }
+  .section:nth-child(6) { animation-delay: 0.3s; }
+  .section:nth-child(7) { animation-delay: 0.35s; }
+  .section:nth-child(8) { animation-delay: 0.4s; }
+  .section-header { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
+  .section-icon {
+    width: 36px; height: 36px; border: 1px solid var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; flex-shrink: 0;
+    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+    background: rgba(200,168,75,0.1);
+  }
+  .section-title { font-family: 'Rajdhani', sans-serif; font-size: 22px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--gold-light); }
+  .section-num { font-family: 'Share Tech Mono', monospace; font-size: 10px; color: var(--dim); letter-spacing: 2px; }
+
+  /* CARD */
+  .card {
+    background: var(--panel); border: 1px solid var(--border);
+    border-left: 2px solid var(--gold); padding: 24px 28px;
+    position: relative; overflow: hidden;
+  }
+  .card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0;
+    height: 1px; background: linear-gradient(to right, var(--gold), transparent);
+  }
+  .card p { font-size: 15px; line-height: 1.75; color: #c8c0b0; margin-bottom: 12px; }
+  .card p:last-child { margin-bottom: 0; }
+
+  /* XBOX BUTTONS */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    font-family: 'Rajdhani', sans-serif; font-weight: 700;
+    font-size: 11px; letter-spacing: 1px; border-radius: 50%;
+    width: 22px; height: 22px; vertical-align: middle; margin: 0 2px;
+    flex-shrink: 0; text-transform: uppercase;
+  }
+  .btn-a { background: #2a5a2a; color: #8ef08e; border: 1.5px solid #52b043; }
+  .btn-b { background: #6a2020; color: #f09898; border: 1.5px solid #c03030; }
+  .btn-x { background: #20406a; color: #90b8e8; border: 1.5px solid #3070b8; }
+  .btn-y { background: #6a5820; color: #e8d490; border: 1.5px solid #b89020; }
+  .btn-pill {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-family: 'Share Tech Mono', monospace; font-size: 10px;
+    letter-spacing: 1px; padding: 2px 8px; border-radius: 3px;
+    vertical-align: middle; margin: 0 2px; white-space: nowrap;
+  }
+  .btn-menu { background: rgba(200,200,200,0.08); color: #bbb; border: 1px solid #444; }
+  .btn-view { background: rgba(200,200,200,0.08); color: #bbb; border: 1px solid #444; }
+  .btn-lb { background: rgba(91,163,217,0.12); color: var(--blue); border: 1px solid rgba(91,163,217,0.4); }
+  .btn-rb { background: rgba(91,163,217,0.12); color: var(--blue); border: 1px solid rgba(91,163,217,0.4); }
+  .btn-lt { background: rgba(200,168,75,0.12); color: var(--gold); border: 1px solid rgba(200,168,75,0.4); }
+  .btn-rt { background: rgba(200,168,75,0.12); color: var(--gold); border: 1px solid rgba(200,168,75,0.4); }
+  .btn-rs { background: rgba(78,205,196,0.1); color: var(--teal); border: 1px solid rgba(78,205,196,0.35); }
+  .btn-dpad { background: rgba(160,140,200,0.1); color: #c0a8e8; border: 1px solid rgba(160,140,200,0.35); }
+
+  /* CONTROLS GRID */
+  .controls-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 8px; }
+  .ctrl-item {
+    display: flex; align-items: flex-start; gap: 12px;
+    background: var(--panel2); border: 1px solid var(--border); padding: 12px 14px;
+  }
+  .ctrl-btn-col { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; min-width: 64px; flex-shrink: 0; padding-top: 1px; }
+  .ctrl-label { font-size: 13px; line-height: 1.55; color: #a8a090; }
+  .ctrl-label strong { color: var(--white); font-weight: 600; }
+
+  /* STEPS */
+  .steps { display: flex; flex-direction: column; gap: 10px; }
+  .step {
+    display: flex; gap: 16px; align-items: flex-start;
+    background: var(--panel2); border: 1px solid var(--border); padding: 16px 20px;
+  }
+  .step-num { font-family: 'Share Tech Mono', monospace; font-size: 11px; color: var(--gold); letter-spacing: 1px; padding-top: 2px; flex-shrink: 0; min-width: 28px; }
+  .step-content { font-size: 14.5px; line-height: 1.7; color: #c0b8a8; }
+  .step-content strong { color: var(--white); font-weight: 600; }
+
+  /* WALKTHROUGH */
+  .walkthrough-step { display: flex; gap: 0; position: relative; margin-bottom: 6px; }
+  .wt-left { display: flex; flex-direction: column; align-items: center; width: 52px; flex-shrink: 0; }
+  .wt-num {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: var(--gold); color: #0a0d12;
+    font-family: 'Rajdhani', sans-serif; font-weight: 700; font-size: 16px;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0; z-index: 1;
+  }
+  .wt-line { width: 2px; flex: 1; background: linear-gradient(to bottom, var(--gold), rgba(200,168,75,0.1)); min-height: 24px; margin-top: 4px; }
+  .walkthrough-step:last-child .wt-line { display: none; }
+  .wt-body {
+    flex: 1; background: var(--panel); border: 1px solid var(--border);
+    border-left: 2px solid var(--gold); padding: 16px 20px 18px;
+    margin-left: 10px; margin-bottom: 6px; position: relative;
+  }
+  .wt-body::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0;
+    height: 1px; background: linear-gradient(to right, rgba(200,168,75,0.5), transparent);
+  }
+  .wt-title { font-family: 'Rajdhani', sans-serif; font-size: 15px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold-light); margin-bottom: 10px; }
+  .wt-desc { font-size: 14px; line-height: 1.75; color: #bab0a0; }
+  .wt-desc strong { color: var(--white); font-weight: 600; }
+  .wt-tip {
+    display: flex; align-items: flex-start; gap: 10px; margin-top: 14px;
+    padding: 10px 14px; background: rgba(78,205,196,0.05);
+    border: 1px solid rgba(78,205,196,0.2); border-left: 2px solid var(--teal);
+    font-size: 13px; line-height: 1.65; color: #96b8b6;
+  }
+  .wt-tip strong { color: var(--teal); }
+
+  /* PRIORITY QUESTS */
+  .priority-list { display: flex; flex-direction: column; gap: 8px; }
+  .pq-item { display: flex; align-items: flex-start; gap: 14px; background: var(--panel2); border: 1px solid var(--border); padding: 14px 18px; }
+  .pq-order { font-family: 'Rajdhani', sans-serif; font-weight: 700; font-size: 28px; color: rgba(200,168,75,0.3); line-height: 1; flex-shrink: 0; min-width: 28px; padding-top: 2px; }
+  .pq-name { font-family: 'Rajdhani', sans-serif; font-weight: 700; font-size: 15px; letter-spacing: 1px; text-transform: uppercase; color: var(--white); margin-bottom: 5px; }
+  .pq-desc { font-size: 13.5px; line-height: 1.62; color: #9a9080; }
+  .pq-tag { display: inline-block; font-family: 'Share Tech Mono', monospace; font-size: 9px; letter-spacing: 1px; padding: 1px 7px; margin-right: 6px; margin-bottom: 7px; }
+  .pq-tag-start { background: rgba(107,207,127,0.12); color: var(--green); border: 1px solid rgba(107,207,127,0.3); }
+  .pq-tag-story { background: rgba(91,163,217,0.12); color: var(--blue); border: 1px solid rgba(91,163,217,0.3); }
+  .pq-tag-later { background: rgba(154,144,128,0.12); color: var(--dim); border: 1px solid rgba(154,144,128,0.3); }
+  .pq-tag-skip { background: rgba(224,90,68,0.1); color: var(--red); border: 1px solid rgba(224,90,68,0.3); }
+
+  /* TWO COL */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 600px) { .two-col { grid-template-columns: 1fr; } .controls-grid { grid-template-columns: 1fr; } }
+  .mini-card { background: var(--panel2); border: 1px solid var(--border); padding: 16px 18px; }
+  .mini-card-title { font-family: 'Rajdhani', sans-serif; font-weight: 700; font-size: 14px; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 8px; }
+  .mini-card-body { font-size: 13.5px; line-height: 1.65; color: #a8a090; }
+
+  /* ALERTS */
+  .alert { display: flex; gap: 14px; padding: 14px 18px; border: 1px solid; margin-top: 12px; align-items: flex-start; }
+  .alert-tip { border-color: rgba(78,205,196,0.35); background: rgba(78,205,196,0.06); }
+  .alert-warn { border-color: rgba(200,168,75,0.35); background: rgba(200,168,75,0.06); }
+  .alert-icon { font-size: 16px; flex-shrink: 0; padding-top: 1px; }
+  .alert-text { font-size: 13.5px; line-height: 1.65; color: #b0a898; }
+  .alert-text strong { color: var(--white); }
+
+  /* QA */
+  .qa-box { background: var(--panel); border: 1px solid var(--border); overflow: hidden; }
+  .qa-q { background: rgba(200,168,75,0.08); border-bottom: 1px solid var(--border); padding: 14px 22px; font-family: 'Rajdhani', sans-serif; font-size: 16px; font-weight: 600; color: var(--gold-light); letter-spacing: 0.5px; }
+  .qa-a { padding: 18px 22px; font-size: 14.5px; line-height: 1.75; color: #c0b8a8; }
+  .qa-a strong { color: var(--white); font-weight: 600; }
+
+  /* GLOSSARY */
+  .glossary-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; }
+  .gloss-item { background: var(--panel2); border: 1px solid var(--border); border-top: 2px solid var(--teal); padding: 14px 16px; }
+  .gloss-term { font-family: 'Rajdhani', sans-serif; font-weight: 700; font-size: 14px; letter-spacing: 1px; color: var(--teal); margin-bottom: 5px; text-transform: uppercase; }
+  .gloss-def { font-size: 13px; line-height: 1.6; color: #9a9280; }
+
+  /* FOOTER */
+  .footer { margin-top: 60px; text-align: center; padding: 30px; border-top: 1px solid var(--border); }
+  .footer p { font-family: 'Share Tech Mono', monospace; font-size: 11px; letter-spacing: 2px; color: #4a5060; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-eyebrow">// GUARDIAN FIELD MANUAL //</div>
+    <h1>Destiny <span>2</span></h1>
+    <h1 style="font-size:clamp(22px,4vw,36px); color: var(--dim); letter-spacing:8px; margin-top:4px;">QUICK START GUIDE</h1>
+    <div class="header-sub">For new Guardians playing with a friend</div>
+    <div>
+      <span class="xbox-badge">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6.5" stroke="#52b043" stroke-width="1"/><circle cx="7" cy="7" r="3.5" fill="#107c10" opacity="0.6"/><circle cx="7" cy="7" r="2" fill="#52b043"/></svg>
+        XBOX CONTROLLER EDITION
+      </span>
+    </div>
+  </div>
+
+  <div class="divider"><div class="divider-line"></div><div class="divider-diamond"></div><div class="divider-line"></div></div>
+
+  <!-- 01: OVERVIEW -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon">🌌</div>
+      <div>
+        <div class="section-num">01 — OVERVIEW</div>
+        <div class="section-title">What Kind of Game Is This?</div>
+      </div>
+    </div>
+    <div class="card">
+      <p>Destiny 2 is a <strong>first-person shooter with RPG elements</strong> — think sci-fi action crossed with a loot game. You play as a <strong>Guardian</strong>, a superpowered soldier protecting humanity across the solar system.</p>
+      <p>The two things you'll mostly be doing: <strong>story missions</strong> (following quests, fighting enemies in structured levels) and <strong>open world exploration</strong> (roaming planets, jumping into events, collecting loot). Both are much better with a friend alongside you.</p>
+    </div>
+  </div>
+
+  <!-- 02: XBOX CONTROLS -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon">🎮</div>
+      <div>
+        <div class="section-num">02 — CONTROLS</div>
+        <div class="section-title">Xbox Button Reference</div>
+      </div>
+    </div>
+    <div class="card" style="margin-bottom:10px;">
+      <p>The game shows button prompts on screen, but here's a quick reference for what each one does in Destiny 2 specifically:</p>
+    </div>
+    <div class="controls-grid">
+      <div class="ctrl-item">
+        <div class="ctrl-btn-col"><span class="btn-pill btn-menu">☰ MENU</span></div>
+        <div class="ctrl-label"><strong>Open the Director</strong> — your main map and navigation screen. Press any time to travel or check quests.</div>
+      </div>
+      <div class="ctrl-item">
+        <div class="ctrl-btn-col"><span class="btn-pill btn-view">⧉ VIEW</span></div>
+        <div class="ctrl-label"><strong>Character / Inventory</strong> — see your gear, weapons, and what you're carrying. Press to check and swap equipment.</div>
+      </div>
+      <div class="ctrl-item">
+        <div class="ctrl-btn-col"><span class="btn btn-a">A</span></div>
+        <div class="ctrl-label"><strong>Confirm / Interact</strong> — use on everything in menus. In the world, press to interact with objects, NPCs, and chests.</div>
+      </div>
+      <div class="ctrl-item">
+        <div class="ctrl-btn-col"><span class="btn btn-b">B</span></div>
+        <div class="ctrl-label"><strong>Back / Crouch</strong> — exits menus one level. In gameplay, tap to slide, hold to crouch.</div>
+      </div>
+      <div class="ctrl-item">
+        <div class="ctrl-btn-col"><span class="btn btn-x">X</span></div>
+        <div class="ctrl-label"><strong>Reload</strong> — reloads your current weapon. In menus, often used to equip an item.</div>
+      </div>
+      <div class="ctrl-item">
+        <div class="ctrl-btn-col"><span class="btn btn-y">Y</span></div>
+        <div class="ctrl-label"><strong>Switch weapon</strong> — swaps between your equipped weapons in gameplay (Primary → Special → Heavy).</div>
+      </div>
+      <div class="ctrl-item">
+        <div class="ctrl-btn-col"><span class="btn-pill btn-lt">LT</span></div>
+        <div class="ctrl-label"><strong>Aim down sights</strong> — hold to aim your weapon for better accuracy.</div>
+      </div>
+      <div class="ctrl-item">
+        <div class="ctrl-btn-col"><span class="btn-pill btn-rt">RT</span></div>
+        <div class="ctrl-label"><strong>Fire weapon</strong> — shoot. Works both hip-fire and while aiming.</div>
+      </div>
+      <div class="ctrl-item">
+        <div class="ctrl-btn-col"><span class="btn-pill btn-lb">LB</span></div>
+        <div class="ctrl-label"><strong>Grenade</strong> — throws your equipped grenade ability. It recharges over time.</div>
+      </div>
+      <div class="ctrl-item">
+        <div class="ctrl-btn-col"><span class="btn-pill btn-rb">RB</span></div>
+        <div class="ctrl-label"><strong>Powered Melee</strong> — your class-specific melee attack. Recharges over time.</div>
+      </div>
+      <div class="ctrl-item">
+        <div class="ctrl-btn-col">
+          <div style="display:flex;align-items:center;gap:3px;">
+            <span class="btn-pill btn-lb">LB</span>
+            <span style="font-family:'Share Tech Mono',monospace;font-size:9px;color:var(--dim);">+</span>
+            <span class="btn-pill btn-rb">RB</span>
+          </div>
+        </div>
+        <div class="ctrl-label"><strong>Super Ability</strong> — your most powerful class move (e.g. Titan fist smash, Warlock nova bomb). Charges slowly during combat.</div>
+      </div>
+      <div class="ctrl-item">
+        <div class="ctrl-btn-col"><span class="btn-pill btn-rs">RS ↓</span></div>
+        <div class="ctrl-label"><strong>Summon Sparrow</strong> — hold to call your personal speeder bike. Great for covering ground fast in open zones.</div>
+      </div>
+      <div class="ctrl-item">
+        <div class="ctrl-btn-col"><span class="btn-pill btn-dpad">D-Pad ↓</span></div>
+        <div class="ctrl-label"><strong>Ghost / Waypoint</strong> — calls out your Ghost companion for hints. Also lets you ping a location on the map.</div>
+      </div>
+      <div class="ctrl-item">
+        <div class="ctrl-btn-col"><span class="btn-pill btn-dpad">D-Pad ↑</span></div>
+        <div class="ctrl-label"><strong>Emotes</strong> — waves, dances and gestures. Not critical, but fun to greet other Guardians.</div>
+      </div>
+    </div>
+    <div class="alert alert-tip">
+      <div class="alert-icon">💡</div>
+      <div class="alert-text"><strong>In the Director (map screen):</strong> use the <strong>Left Stick</strong> to move between tabs and planets, <span class="btn btn-a" style="width:18px;height:18px;font-size:9px;">A</span> to select, <span class="btn btn-b" style="width:18px;height:18px;font-size:9px;">B</span> to go back. <span class="btn-pill btn-lb">LB</span> and <span class="btn-pill btn-rb">RB</span> cycle between Director tabs (Quests, Destinations, Roster, etc.).</div>
+    </div>
+  </div>
+
+  <!-- 03: NAVIGATION -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon">🗺️</div>
+      <div>
+        <div class="section-num">03 — NAVIGATION</div>
+        <div class="section-title">Getting Around: The Director</div>
+      </div>
+    </div>
+    <div class="card" style="margin-bottom:10px;">
+      <p>Press <span class="btn-pill btn-menu">☰ MENU</span> to open <strong>The Director</strong> — your full game map. From here you travel to planets, launch missions, check quests, and manage your fireteam. Navigate tabs with <span class="btn-pill btn-lb">LB</span> / <span class="btn-pill btn-rb">RB</span>.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">→ 01</div>
+        <div class="step-content"><strong>To travel to a planet:</strong> <span class="btn-pill btn-menu">☰ MENU</span> → <span class="btn-pill btn-lb">LB</span>/<span class="btn-pill btn-rb">RB</span> to the <strong>Destinations</strong> tab → Left Stick to your planet → <span class="btn btn-a" style="width:18px;height:18px;font-size:9px;">A</span> to select a landing zone or mission node → <span class="btn btn-a" style="width:18px;height:18px;font-size:9px;">A</span> again to Launch.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">→ 02</div>
+        <div class="step-content"><strong>To set a waypoint while already on a planet:</strong> Press <span class="btn-pill btn-menu">☰ MENU</span> to open the local area map → move to your objective or a fast-travel point → press <span class="btn btn-a" style="width:18px;height:18px;font-size:9px;">A</span> to set a waypoint. A glowing chevron will appear in the game world pointing where to go.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">→ 03</div>
+        <div class="step-content"><strong>Can't access a planet yet?</strong> Some locations are locked until you've started their intro quest. Go to the <strong>Tower → Quest Archive</strong> (near the Postmaster) and look for the relevant campaign to unlock it.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 04: QUEST PRIORITY -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon">📋</div>
+      <div>
+        <div class="section-num">04 — PRIORITIES</div>
+        <div class="section-title">What to Do First — Quest Priority</div>
+      </div>
+    </div>
+    <div class="card" style="margin-bottom:12px;">
+      <p>Destiny 2 can throw a dozen things at you at once. Here's the order to approach it as complete newcomers — stick to this and you won't go wrong.</p>
+    </div>
+    <div class="priority-list">
+      <div class="pq-item">
+        <div class="pq-order">1</div>
+        <div class="pq-content">
+          <div><span class="pq-tag pq-tag-start">DO THIS FIRST</span></div>
+          <div class="pq-name">"New Light" — A Guardian Rises</div>
+          <div class="pq-desc">The proper beginner introduction. <strong>Both of you should do this independently first</strong> to reach the same starting point. Pick it up from the <strong>Quest Archive in the Tower</strong> (<span class="btn-pill btn-menu">☰ MENU</span> → Destinations → Earth → Tower). It starts you on the Cosmodrome and walks you through movement, shooting, and abilities — the building blocks of everything else.</div>
+        </div>
+      </div>
+      <div class="pq-item">
+        <div class="pq-order">2</div>
+        <div class="pq-content">
+          <div><span class="pq-tag pq-tag-story">MAIN CAMPAIGN</span></div>
+          <div class="pq-name">The Current Main Campaign</div>
+          <div class="pq-desc">After New Light, move to the main story campaign. Open the Director — the <strong>Portal</strong> section shows the recommended campaign for new players. This unlocks locations, gives you a steady stream of gear, and teaches mechanics naturally. Play this together, making sure you're both on the same quest step before launching missions.</div>
+        </div>
+      </div>
+      <div class="pq-item">
+        <div class="pq-order">3</div>
+        <div class="pq-content">
+          <div><span class="pq-tag pq-tag-story">CO-OP CONTENT</span></div>
+          <div class="pq-name">Strikes (once unlocked by the campaign)</div>
+          <div class="pq-desc">Three-player co-op missions ending with a big boss fight — brilliant fun with a friend. Once the campaign unlocks them, jump in for great loot and a proper challenge. Find them in the Director under Destinations — look for the <strong>blue playlist icons</strong> in the activity list.</div>
+        </div>
+      </div>
+      <div class="pq-item">
+        <div class="pq-order">4</div>
+        <div class="pq-content">
+          <div><span class="pq-tag pq-tag-later">LATER ON</span></div>
+          <div class="pq-name">Exotic Quests / Bounties / Seasonal Content</div>
+          <div class="pq-desc">Worth doing eventually, but don't let them distract you early. <strong>Bounties</strong> are quick tasks from Tower vendors — pick them up and complete them passively. <strong>Exotic quests</strong> are long multi-step quests rewarding powerful unique weapons — great fun when you're comfortable. <strong>Seasonal content</strong> is time-limited story stuff — check it when you're settled in.</div>
+        </div>
+      </div>
+      <div class="pq-item">
+        <div class="pq-order">5</div>
+        <div class="pq-content">
+          <div><span class="pq-tag pq-tag-skip">SKIP FOR NOW</span></div>
+          <div class="pq-name">Crucible (PvP) and Raids</div>
+          <div class="pq-desc"><strong>Crucible</strong> is player-vs-player — brutal for newcomers until you know your abilities well. <strong>Raids</strong> are 6-player endgame challenges requiring real coordination and communication. Both are brilliant once you're ready, but not for your first handful of sessions.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 05: FULL WALKTHROUGH -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon">🎯</div>
+      <div>
+        <div class="section-num">05 — WALKTHROUGH</div>
+        <div class="section-title">Step-by-Step: From Quest to Completion</div>
+      </div>
+    </div>
+    <div class="card" style="margin-bottom:20px;">
+      <p>Here's exactly what a full loop looks like — finding a quest, travelling to it, following the in-world markers, completing the objective, and what to do when you're done. We'll use the very first mission as the example so this is as concrete as possible.</p>
+    </div>
+
+    <div class="walkthrough-step">
+      <div class="wt-left"><div class="wt-num">1</div><div class="wt-line"></div></div>
+      <div class="wt-body">
+        <div class="wt-title">Find and Track Your Quest</div>
+        <div class="wt-desc">
+          Press <span class="btn-pill btn-menu">☰ MENU</span> to open the Director. Use <span class="btn-pill btn-rb">RB</span> to tab across to the <strong>Quests</strong> section. You'll see all your active quests listed. Move down to the one you want to work on with the Left Stick, then press <span class="btn btn-a" style="width:18px;height:18px;font-size:9px;">A</span> to open it and select <strong>Track</strong>.<br><br>
+          Tracking pins the objective text to the top of your HUD so you always know what you're supposed to be doing. <strong>Example:</strong> Select "New Light — A Guardian Rises" and track it. You'll see something like: <em>"Step 1: Reach the Cosmodrome"</em> appear at the top of your screen.
+        </div>
+        <div class="wt-tip">
+          <span>💡</span>
+          <span><strong>Quest not in your list?</strong> You haven't picked it up yet. Press <span class="btn btn-b" style="width:16px;height:16px;font-size:9px;">B</span> to back out, go to Destinations → Tower, land there, and walk to the <strong>Quest Archive</strong> in the corner near the Postmaster. Press <span class="btn btn-a" style="width:16px;height:16px;font-size:9px;">A</span> on it to browse available quests and claim "New Light."</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="walkthrough-step">
+      <div class="wt-left"><div class="wt-num">2</div><div class="wt-line"></div></div>
+      <div class="wt-body">
+        <div class="wt-title">Travel to the Right Location</div>
+        <div class="wt-desc">
+          Still in the Director, use <span class="btn-pill btn-rb">RB</span> to reach the <strong>Destinations</strong> tab. You'll see the solar system — move the Left Stick to find <strong>Earth → Cosmodrome</strong> and press <span class="btn btn-a" style="width:18px;height:18px;font-size:9px;">A</span>.<br><br>
+          You'll now see the Cosmodrome area map with different nodes. Look for a node with a <strong>mission marker</strong> on it — it usually shows the mission name and glows differently from plain landing zones. Move to it and press <span class="btn btn-a" style="width:18px;height:18px;font-size:9px;">A</span>, then select <strong>Launch</strong>.<br><br>
+          <strong>If it's a proper story mission</strong> it loads you directly into a self-contained level — no open world roaming needed. <strong>If the quest says "go to [area]"</strong> rather than launching a mission, it'll drop you into the open world and you navigate there yourself (see step 3).
+        </div>
+        <div class="wt-tip">
+          <span>👥</span>
+          <span><strong>Playing with your friend?</strong> Make sure you're both in the Fireteam <em>before</em> the leader hits Launch. Tab to <strong>Roster</strong> with <span class="btn-pill btn-rb">RB</span>, invite your friend, then go back to Destinations to launch. The whole fireteam loads in together.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="walkthrough-step">
+      <div class="wt-left"><div class="wt-num">3</div><div class="wt-line"></div></div>
+      <div class="wt-body">
+        <div class="wt-title">Follow the Markers In the World</div>
+        <div class="wt-desc">
+          Once you load in, look at the <strong>top of your screen</strong> — the tracked quest shows objective text (e.g. <em>"Reach the crashed ship"</em>). Now look around the game world for a <strong>glowing chevron / floating marker</strong> — this points toward your objective.<br><br>
+          <strong>If the marker isn't visible</strong> (the objective is far away), you'll see a flat arrow on the edge of your screen. Keep walking in that direction until the full 3D marker appears in the world.<br><br>
+          <strong>Inside a mission level:</strong> The marker is obvious — a glowing waypoint floating in the air, or a highlighted area on the floor. Walk toward it, fight enemies along the way, and interact with anything that prompts you with <span class="btn btn-a" style="width:18px;height:18px;font-size:9px;">A</span>.<br><br>
+          <strong>In open world zones:</strong> Press <span class="btn-pill btn-menu">☰ MENU</span> to open the local area map → move to your objective or a nearby fast-travel point → press <span class="btn btn-a" style="width:18px;height:18px;font-size:9px;">A</span> to <strong>set a waypoint</strong>. Close the map and follow the glowing chevron that appears.
+        </div>
+        <div class="wt-tip">
+          <span>💡</span>
+          <span>Press <strong>D-Pad Down</strong> to call out your Ghost — he'll often give a verbal hint about what to do or where to go. Summon your <strong>Sparrow</strong> (hold <span class="btn-pill btn-rs">RS ↓</span>) to zoom across large open areas quickly instead of running.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="walkthrough-step">
+      <div class="wt-left"><div class="wt-num">4</div><div class="wt-line"></div></div>
+      <div class="wt-body">
+        <div class="wt-title">Complete the Objective</div>
+        <div class="wt-desc">
+          Do what the objective text says — kill the enemies, activate the device, reach the area, defeat the boss. The text at the top updates as you progress, so you always know if you're making headway.<br><br>
+          Multi-step missions simply update your objective and keep going — no need to return to a menu between steps. <strong>Boss fights</strong> typically end a mission section: kill the boss, wait for it to die fully, then <strong>loot the chest that appears</strong> — walk up and press <span class="btn btn-a" style="width:18px;height:18px;font-size:9px;">A</span>. After that, a countdown or loading screen will take you to the next part or end the mission.
+        </div>
+        <div class="wt-tip">
+          <span>⚠️</span>
+          <span><strong>Died and not sure what to do?</strong> Don't panic — you'll respawn automatically in most missions (your friend can revive you too if they reach you). In harder content a "Revive" prompt appears — your fireteam presses <span class="btn btn-a" style="width:16px;height:16px;font-size:9px;">A</span> near you to bring you back.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="walkthrough-step">
+      <div class="wt-left"><div class="wt-num">5</div><div class="wt-line"></div></div>
+      <div class="wt-body">
+        <div class="wt-title">After the Mission — Collecting Rewards and What's Next</div>
+        <div class="wt-desc">
+          When a mission ends, you'll usually see a <strong>rewards screen</strong> showing the XP and gear you earned, then you return to orbit. Here's exactly what to do:<br><br>
+          <strong>① Check your quest log for the next step.</strong> Press <span class="btn-pill btn-menu">☰ MENU</span> → Quests tab. Your quest will have advanced — read what the next step says. It might be "travel to [planet]," "talk to [NPC]," or "complete another mission."<br><br>
+          <strong>② If it says "Return to [NPC]" — go do that.</strong> Travel to the Tower (or wherever the NPC is), walk up to them, press <span class="btn btn-a" style="width:18px;height:18px;font-size:9px;">A</span> to talk. This hands in the quest step and triggers a short cutscene or conversation, unlocking the next part. Don't skip this — it often gives you bonus rewards and progresses the story.<br><br>
+          <strong>③ Check your gear.</strong> Press <span class="btn-pill btn-view">⧉ VIEW</span> to open your character screen. Look at your equipped weapons and armour. If anything in your inventory has a <strong>higher Power Level number</strong> than what you're currently wearing, equip it by pressing <span class="btn btn-a" style="width:18px;height:18px;font-size:9px;">A</span>. That's all you need to do with gear management for now.<br><br>
+          <strong>④ Then repeat the loop.</strong> Check quest → travel → follow markers → complete objective → collect loot → return to NPC if needed → next quest step. That's the whole game, at its core.
+        </div>
+        <div class="wt-tip">
+          <span>🎁</span>
+          <span><strong>Don't forget loot chests mid-mission!</strong> Walk up and press <span class="btn btn-a" style="width:16px;height:16px;font-size:9px;">A</span> on every glowing chest you see — they contain gear and materials. If your inventory fills up, overflow goes to the <strong>Postmaster in the Tower</strong>. Check it regularly or the oldest items get deleted.</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- 06: FIRETEAMS -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon">👥</div>
+      <div>
+        <div class="section-num">06 — FIRETEAMS</div>
+        <div class="section-title">Playing Together: The Big Questions Answered</div>
+      </div>
+    </div>
+
+    <div class="qa-box" style="margin-bottom:10px;">
+      <div class="qa-q">❓ What is a Fireteam and how do I invite my friend?</div>
+      <div class="qa-a">A <strong>Fireteam</strong> is Destiny 2's word for your party. Up to <strong>3 players</strong> for most content. To invite: press <span class="btn-pill btn-menu">☰ MENU</span> → tab to <strong>Roster</strong> with <span class="btn-pill btn-rb">RB</span> → find your friend → press <span class="btn btn-a" style="width:18px;height:18px;font-size:9px;">A</span> → Invite to Fireteam. Or send an Xbox party invite and the game picks it up automatically.</div>
+    </div>
+
+    <div class="qa-box" style="margin-bottom:10px;">
+      <div class="qa-q">❓ Does it matter who is the Fireteam Leader?</div>
+      <div class="qa-a"><strong>Yes — the leader's quest progress determines which mission loads for the whole group.</strong> If your friend is leader and they're on Step 3, everyone plays Step 3, regardless of where you individually are in the quest.<br><br>Think of the leader as <em>setting the channel everyone watches.</em> To change leader, the current leader can pass it through the Roster screen.</div>
+    </div>
+
+    <div class="qa-box" style="margin-bottom:10px;">
+      <div class="qa-q">❓ If we complete a mission together, does it count for both of us?</div>
+      <div class="qa-a">
+        <strong>For story campaigns:</strong> Only if you're both on the same quest step. If you haven't reached that step, your quest might not advance — this is a known frustration. <strong>The golden rule: make sure you're both on the same step, with whoever is behind as the leader.</strong><br><br>
+        <strong>For everything else</strong> — kills, open world events, chests, bounty tasks, Strikes: <strong>Yes, fully shared.</strong> Kill enemies together, they count for both. Complete an event, it counts for both. Loot a chest, you each get your own copy of the reward.
+      </div>
+    </div>
+
+    <div class="qa-box">
+      <div class="qa-q">❓ What about Power Level — does it matter when playing together?</div>
+      <div class="qa-a">Power Level is how strong your gear is. If one of you is higher, Destiny 2's <strong>Fireteam Power</strong> feature lifts the rest of the group close to the highest player's level for many activities. <strong>Don't worry about this at all right now</strong> — story missions and early content don't require specific levels. Your power rises naturally as you pick up better gear.</div>
+    </div>
+  </div>
+
+  <!-- 07: QUICK PLAN -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon">✅</div>
+      <div>
+        <div class="section-num">07 — QUICK PLAN</div>
+        <div class="section-title">The Simplest Possible Getting-Started Plan</div>
+      </div>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">①</div>
+        <div class="step-content"><strong>Both of you, individually:</strong> <span class="btn-pill btn-menu">☰ MENU</span> → Destinations → Tower → land there → find the Quest Archive near the Postmaster → press <span class="btn btn-a" style="width:18px;height:18px;font-size:9px;">A</span> → claim <strong>"New Light."</strong></div>
+      </div>
+      <div class="step">
+        <div class="step-num">②</div>
+        <div class="step-content"><strong>Form your Fireteam:</strong> <span class="btn-pill btn-menu">☰ MENU</span> → Roster → invite each other. Whoever is further behind in the quest should be the leader for story missions.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">③</div>
+        <div class="step-content"><strong>Track your quest:</strong> Quests tab → find "New Light" → <span class="btn btn-a" style="width:18px;height:18px;font-size:9px;">A</span> → Track. Objective text appears at the top of your screen telling you exactly what to do next.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">④</div>
+        <div class="step-content"><strong>Travel to the Cosmodrome:</strong> Destinations → Earth → Cosmodrome → select the mission node with the quest marker → Launch.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">⑤</div>
+        <div class="step-content"><strong>Follow the glowing markers.</strong> Chevron on your HUD = go here. Interact with things using <span class="btn btn-a" style="width:18px;height:18px;font-size:9px;">A</span>. Shoot enemies with <span class="btn-pill btn-rt">RT</span>. Don't overthink it.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">⑥</div>
+        <div class="step-content"><strong>After each mission:</strong> Check your quest log for next steps. Check your gear with <span class="btn-pill btn-view">⧉ VIEW</span> — equip anything with a higher number. If the quest says "talk to [NPC]," go do that before starting the next mission.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">⑦</div>
+        <div class="step-content"><strong>Repeat.</strong> Find quest → travel → follow markers → shoot enemies → collect loot → return to NPC → next step. That loop is literally the whole game.</div>
+      </div>
+    </div>
+    <div class="alert alert-tip">
+      <div class="alert-icon">💡</div>
+      <div class="alert-text"><strong>Public Events:</strong> While roaming a planet, if a timer and event banner appear on your screen, a Public Event is starting nearby. Anyone can join — run toward it and fight alongside strangers. They're quick, fun, drop decent loot, and automatically count toward many quest objectives.</div>
+    </div>
+  </div>
+
+  <!-- 08: GLOSSARY -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon">📚</div>
+      <div>
+        <div class="section-num">08 — GLOSSARY</div>
+        <div class="section-title">Words You'll Keep Seeing</div>
+      </div>
+    </div>
+    <div class="glossary-grid">
+      <div class="gloss-item">
+        <div class="gloss-term">The Tower</div>
+        <div class="gloss-def">Your home base / social hub on Earth. Quest givers, vendors, and the Postmaster live here. Visit to hand in quests.</div>
+      </div>
+      <div class="gloss-item">
+        <div class="gloss-term">The Director</div>
+        <div class="gloss-def">Main map screen (press ☰ MENU). Travel to planets, launch missions, check quests — all from here.</div>
+      </div>
+      <div class="gloss-item">
+        <div class="gloss-term">Orbit</div>
+        <div class="gloss-def">Like a lobby between activities — you're floating in space. From here you can fly anywhere via the Director.</div>
+      </div>
+      <div class="gloss-item">
+        <div class="gloss-term">Strike</div>
+        <div class="gloss-def">3-player co-op mission ending with a boss fight. Great fun with a friend, drops good gear.</div>
+      </div>
+      <div class="gloss-item">
+        <div class="gloss-term">Crucible</div>
+        <div class="gloss-def">PvP — player vs player. Skip it while you're new; it's brutal until you know your abilities.</div>
+      </div>
+      <div class="gloss-item">
+        <div class="gloss-term">Engram</div>
+        <div class="gloss-def">Encrypted loot drop (glowing orb). Usually auto-decodes into gear when picked up. Check your inventory.</div>
+      </div>
+      <div class="gloss-item">
+        <div class="gloss-term">Power Level</div>
+        <div class="gloss-def">Shows how strong your gear is overall. Rises naturally as you pick up better drops — don't stress about it early.</div>
+      </div>
+      <div class="gloss-item">
+        <div class="gloss-term">Glimmer</div>
+        <div class="gloss-def">Basic in-game currency. You'll earn it constantly. Spend on bounties and vendor upgrades.</div>
+      </div>
+      <div class="gloss-item">
+        <div class="gloss-term">Postmaster</div>
+        <div class="gloss-def">In the Tower — holds overflow loot when your inventory is full. Check it regularly or items get deleted.</div>
+      </div>
+      <div class="gloss-item">
+        <div class="gloss-term">Ghost</div>
+        <div class="gloss-def">Your AI companion floating beside you. Press D-Pad Down to call it out — gives hints and context.</div>
+      </div>
+      <div class="gloss-item">
+        <div class="gloss-term">Sparrow</div>
+        <div class="gloss-def">Personal speeder bike. Hold RS↓ to summon in open world zones. Much faster than running.</div>
+      </div>
+      <div class="gloss-item">
+        <div class="gloss-term">Bounties</div>
+        <div class="gloss-def">Short optional tasks from Tower vendors. Complete passively while doing other content for bonus XP and currency.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <p>// GOOD LUCK OUT THERE, GUARDIANS — THE TRAVELLER WATCHES //</p>
+  </div>
+
+</div>
+</body>
+</html>
