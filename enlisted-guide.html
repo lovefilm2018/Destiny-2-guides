@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Enlisted — Newbie Field Manual</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --olive: #4a4a2a;
+    --olive-dark: #2e2e18;
+    --olive-light: #7a7a48;
+    --khaki: #c8b878;
+    --khaki-light: #e8d8a0;
+    --sand: #f0e8c8;
+    --cream: #faf4e0;
+    --rust: #8b3a1a;
+    --rust-light: #c05020;
+    --ink: #1a1810;
+    --ink-light: #3a3828;
+    --muted: #6a6858;
+    --paper: #f5edd0;
+    --paper-dark: #e8ddb8;
+    --white: #fdfaf0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Source Serif 4', Georgia, serif;
+    background: var(--ink);
+    color: var(--cream);
+    font-size: 17px;
+    line-height: 1.75;
+  }
+
+  /* NOISE TEXTURE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 999;
+    opacity: 0.4;
+  }
+
+  /* HEADER */
+  .hero {
+    background: var(--olive-dark);
+    border-bottom: 3px solid var(--khaki);
+    padding: 3.5rem 2rem 3rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 18px,
+      rgba(0,0,0,0.06) 18px,
+      rgba(0,0,0,0.06) 19px
+    );
+  }
+  .hero-badge {
+    display: inline-block;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--khaki);
+    background: rgba(0,0,0,0.35);
+    border: 1px solid var(--olive-light);
+    padding: 5px 16px;
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 {
+    font-family: 'Bebas Neue', Impact, sans-serif;
+    font-size: clamp(3.5rem, 10vw, 7rem);
+    letter-spacing: 0.04em;
+    color: var(--khaki-light);
+    line-height: 0.9;
+    position: relative;
+  }
+  .hero h1 span {
+    display: block;
+    font-size: 0.45em;
+    letter-spacing: 0.2em;
+    color: var(--khaki);
+    margin-top: 0.3em;
+  }
+  .hero-sub {
+    margin-top: 1.5rem;
+    color: var(--sand);
+    font-size: 1rem;
+    font-style: italic;
+    font-weight: 300;
+    opacity: 0.85;
+    position: relative;
+  }
+  .hero-tags {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 1.25rem;
+    position: relative;
+  }
+  .tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border: 1px solid var(--olive-light);
+    color: var(--khaki);
+    background: rgba(0,0,0,0.2);
+  }
+
+  /* NAV */
+  .nav-bar {
+    background: var(--olive-dark);
+    border-bottom: 1px solid var(--olive-light);
+    padding: 0 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    overflow-x: auto;
+    white-space: nowrap;
+    scrollbar-width: none;
+  }
+  .nav-bar::-webkit-scrollbar { display: none; }
+  .nav-bar ul {
+    display: inline-flex;
+    gap: 0;
+    list-style: none;
+    min-width: 100%;
+  }
+  .nav-bar a {
+    display: block;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--khaki);
+    text-decoration: none;
+    padding: 14px 16px;
+    border-bottom: 2px solid transparent;
+    transition: border-color 0.15s, color 0.15s;
+  }
+  .nav-bar a:hover {
+    color: var(--cream);
+    border-bottom-color: var(--khaki);
+  }
+
+  /* MAIN LAYOUT */
+  .container {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+
+  /* SECTIONS */
+  section {
+    padding: 3.5rem 0 3rem;
+    border-bottom: 1px solid rgba(122,122,72,0.2);
+  }
+
+  .section-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--olive-light);
+    margin-bottom: 0.6rem;
+  }
+
+  h2 {
+    font-family: 'Bebas Neue', Impact, sans-serif;
+    font-size: clamp(2rem, 5vw, 2.8rem);
+    letter-spacing: 0.05em;
+    color: var(--khaki-light);
+    line-height: 1;
+    margin-bottom: 1.5rem;
+  }
+
+  h3 {
+    font-family: 'Bebas Neue', Impact, sans-serif;
+    font-size: 1.4rem;
+    letter-spacing: 0.06em;
+    color: var(--khaki);
+    margin: 2rem 0 0.75rem;
+  }
+
+  p {
+    color: var(--sand);
+    margin-bottom: 1rem;
+    font-weight: 300;
+  }
+
+  strong {
+    color: var(--khaki-light);
+    font-weight: 600;
+  }
+
+  em { color: var(--khaki); }
+
+  /* CALLOUT BOXES */
+  .callout {
+    border-left: 3px solid var(--khaki);
+    background: rgba(74,74,42,0.3);
+    padding: 1rem 1.25rem;
+    margin: 1.5rem 0;
+    border-radius: 0 3px 3px 0;
+  }
+  .callout.warning {
+    border-left-color: var(--rust-light);
+    background: rgba(139,58,26,0.2);
+  }
+  .callout.tip {
+    border-left-color: #5a8a5a;
+    background: rgba(40,80,40,0.25);
+  }
+  .callout-head {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 0.4rem;
+  }
+  .callout-head.warn { color: var(--rust-light); }
+  .callout-head.info { color: var(--khaki); }
+  .callout-head.tip { color: #7abf7a; }
+  .callout p { margin: 0; font-size: 0.95rem; }
+
+  /* BUTTON GRID */
+  .controls-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 8px;
+    margin: 1.25rem 0;
+  }
+  .ctrl-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(0,0,0,0.25);
+    border: 1px solid rgba(122,122,72,0.25);
+    padding: 8px 12px;
+    border-radius: 3px;
+  }
+  .btn-chip {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 3px 8px;
+    border-radius: 3px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    letter-spacing: 0.05em;
+  }
+  .btn-a { background: #3a8a3a; color: #c8ffc8; }
+  .btn-b { background: #8a2020; color: #ffc8c8; }
+  .btn-x { background: #2060a0; color: #c8e0ff; }
+  .btn-y { background: #886020; color: #ffe0a0; }
+  .btn-lb { background: rgba(200,184,120,0.15); color: var(--khaki-light); border: 1px solid rgba(200,184,120,0.4); }
+  .btn-rb { background: rgba(200,184,120,0.15); color: var(--khaki-light); border: 1px solid rgba(200,184,120,0.4); }
+  .btn-lt { background: rgba(200,184,120,0.15); color: var(--khaki-light); border: 1px solid rgba(200,184,120,0.4); }
+  .btn-rt { background: rgba(200,184,120,0.15); color: var(--khaki-light); border: 1px solid rgba(200,184,120,0.4); }
+  .btn-dp { background: rgba(80,80,80,0.4); color: var(--sand); border: 1px solid rgba(150,150,130,0.3); }
+  .btn-sys { background: rgba(60,60,40,0.5); color: var(--khaki); border: 1px solid rgba(122,122,72,0.3); }
+  .ctrl-label { font-size: 13px; color: var(--sand); font-family: 'Source Serif 4', serif; font-style: italic; }
+
+  /* STEP LIST */
+  .steps { list-style: none; margin: 1.25rem 0; counter-reset: steps; }
+  .steps li {
+    counter-increment: steps;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    margin-bottom: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid rgba(122,122,72,0.12);
+  }
+  .steps li:last-child { border-bottom: none; }
+  .steps li::before {
+    content: counter(steps);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem;
+    color: var(--olive-light);
+    line-height: 1;
+    min-width: 28px;
+    text-align: center;
+    padding-top: 2px;
+  }
+  .steps li > div { flex: 1; }
+  .steps li > div p { margin: 0; font-size: 0.95rem; }
+  .steps .step-title {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--khaki);
+    margin-bottom: 4px;
+  }
+
+  /* CLASS CARDS */
+  .class-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 10px;
+    margin: 1.25rem 0;
+  }
+  .class-card {
+    background: rgba(0,0,0,0.3);
+    border: 1px solid rgba(122,122,72,0.25);
+    padding: 1rem;
+    border-radius: 3px;
+    position: relative;
+    overflow: hidden;
+  }
+  .class-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--stripe-color, var(--khaki));
+  }
+  .class-card.engineer { --stripe-color: #5a9a5a; }
+  .class-card.assault { --stripe-color: #c05020; }
+  .class-card.medic { --stripe-color: #c0404a; }
+  .class-card.sniper { --stripe-color: #7a6a3a; }
+  .class-card.mg { --stripe-color: #8a6030; }
+  .class-card.radioman { --stripe-color: #4a7aaa; }
+  .class-icon {
+    font-size: 1.8rem;
+    margin-bottom: 0.5rem;
+  }
+  .class-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.1rem;
+    letter-spacing: 0.08em;
+    color: var(--khaki-light);
+    margin-bottom: 4px;
+  }
+  .class-role {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .class-card.engineer .class-role { color: #7abf7a; }
+  .class-card.assault .class-role { color: #e07050; }
+  .class-card.medic .class-role { color: #e07080; }
+  .class-card.sniper .class-role { color: #a09060; }
+  .class-card.mg .class-role { color: #c09050; }
+  .class-card.radioman .class-role { color: #70a0d0; }
+  .class-desc { font-size: 12px; color: var(--muted); line-height: 1.5; font-family: 'Source Serif 4', serif; font-style: italic; }
+  .class-priority {
+    display: inline-block;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 2px 6px;
+    margin-top: 8px;
+    border-radius: 2px;
+  }
+  .prio-must { background: rgba(139,58,26,0.4); color: #e09060; }
+  .prio-high { background: rgba(74,74,42,0.6); color: var(--khaki); }
+  .prio-med { background: rgba(40,40,30,0.5); color: var(--muted); }
+
+  /* CO-OP SECTION */
+  .coop-flow {
+    margin: 1.5rem 0;
+  }
+  .flow-step {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 1.25rem;
+    position: relative;
+  }
+  .flow-step::before {
+    content: '';
+    position: absolute;
+    left: 19px;
+    top: 40px;
+    bottom: -10px;
+    width: 1px;
+    background: rgba(122,122,72,0.3);
+  }
+  .flow-step:last-child::before { display: none; }
+  .flow-num {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--olive-dark);
+    border: 1px solid var(--olive-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.1rem;
+    color: var(--khaki);
+    flex-shrink: 0;
+    position: relative;
+    z-index: 1;
+  }
+  .flow-content { flex: 1; padding-top: 6px; }
+  .flow-title {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--khaki);
+    margin-bottom: 4px;
+  }
+  .flow-content p { font-size: 0.93rem; margin: 0; }
+
+  /* RESPAWN BOX */
+  .respawn-box {
+    background: rgba(0,0,0,0.35);
+    border: 1px solid rgba(122,122,72,0.3);
+    padding: 1.5rem;
+    border-radius: 3px;
+    margin: 1.25rem 0;
+  }
+  .respawn-box h3 { margin-top: 0; }
+
+  /* TIPS TABLE */
+  .tips-list { margin: 1.25rem 0; }
+  .tip-item {
+    display: flex;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(122,122,72,0.12);
+    align-items: flex-start;
+  }
+  .tip-item:last-child { border-bottom: none; }
+  .tip-icon {
+    font-size: 1.1rem;
+    flex-shrink: 0;
+    width: 24px;
+    text-align: center;
+    padding-top: 1px;
+  }
+  .tip-text { font-size: 0.93rem; color: var(--sand); }
+  .tip-text strong { color: var(--khaki-light); }
+
+  /* CROSSPLAY NOTE */
+  .platform-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 1.25rem 0;
+  }
+  .platform-card {
+    background: rgba(0,0,0,0.3);
+    border: 1px solid rgba(122,122,72,0.2);
+    padding: 1rem;
+    border-radius: 3px;
+    text-align: center;
+  }
+  .platform-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.2rem;
+    letter-spacing: 0.08em;
+    color: var(--khaki);
+    margin-bottom: 4px;
+  }
+  .platform-note { font-size: 12px; color: var(--muted); font-style: italic; }
+
+  /* FOOTER */
+  footer {
+    background: var(--olive-dark);
+    border-top: 1px solid var(--olive-light);
+    padding: 2rem;
+    text-align: center;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: var(--olive-light);
+  }
+  footer strong { color: var(--khaki); }
+
+  /* UTILITY */
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 2.5rem 0 1.5rem;
+  }
+  .divider::before, .divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(122,122,72,0.25);
+  }
+  .divider-sym {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--olive-light);
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 600px) {
+    .class-grid { grid-template-columns: 1fr 1fr; }
+    .platform-grid { grid-template-columns: 1fr; }
+    .controls-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-badge">Field Manual — Issue 01</div>
+  <h1>Enlisted<span>Newbie Field Guide</span></h1>
+  <p class="hero-sub">Xbox Controller · PC & Xbox · Co-op Squad Play</p>
+  <div class="hero-tags">
+    <span class="tag">Free to Play</span>
+    <span class="tag">WWII Shooter</span>
+    <span class="tag">Squad-Based</span>
+    <span class="tag">Crossplay</span>
+    <span class="tag">Controller Support</span>
+  </div>
+</header>
+
+<nav class="nav-bar">
+  <ul>
+    <li><a href="#what-is-it">What is Enlisted?</a></li>
+    <li><a href="#controls">Controls</a></li>
+    <li><a href="#squads">Your Squad</a></li>
+    <li><a href="#classes">Soldier Classes</a></li>
+    <li><a href="#respawn">Death & Respawn</a></li>
+    <li><a href="#coop">Playing with a Friend</a></li>
+    <li><a href="#tips">Combat Tips</a></li>
+    <li><a href="#first-match">First Match</a></li>
+  </ul>
+</nav>
+
+<main class="container">
+
+  <!-- WHAT IS ENLISTED -->
+  <section id="what-is-it">
+    <p class="section-label">Briefing</p>
+    <h2>What Is Enlisted?</h2>
+    <p>Enlisted is a <strong>free-to-play, squad-based WWII first-person shooter</strong> developed by Darkflow Software (published by Gaijin Entertainment, the War Thunder people). It's available on PC (Steam), Xbox One, and Xbox Series X|S, and supports full crossplay between all platforms.</p>
+    <p>The big twist that confuses almost every new player: <strong>you don't control just one soldier — you command an entire squad of AI soldiers.</strong> You personally control one at a time, and you can instantly switch between any of your surviving squadmates. When your last soldier dies, you choose a new squad to spawn in with from the respawn screen.</p>
+
+    <div class="callout">
+      <div class="callout-head info">⬛ Core concept</div>
+      <p>Think of it like this: you're a sergeant leading a fire team. You're always in the fight personally, but your squad of AI bots follows you, shoots with you, and keeps you alive longer. Losing one soldier is not "dying" — losing all of them is.</p>
+    </div>
+
+    <h3>Game Modes You'll Actually Play</h3>
+    <p><strong>Conquest</strong> — Both teams fight over three capture points. Each side has a "ticket bar" that drains when the enemy holds the majority of points. First to drain the other side wins. This is the best mode for beginners.</p>
+    <p><strong>Invasion</strong> — Attackers push through five sequential objectives while defenders hold each one. Attackers have a limited respawn ticket pool. Great fun with a friend — you can each take a different role.</p>
+    <p><strong>Squads</strong> — Standard matchmaking, most common playlist.</p>
+
+    <div class="callout tip">
+      <div class="callout-head tip">🟩 Free to play note</div>
+      <p>Enlisted is genuinely playable for free. The premium currency (Gold) and battle pass speed things up, but the base game is fully functional without spending money. If you want to invest, a battle pass is the best value.</p>
+    </div>
+  </section>
+
+  <!-- CONTROLS -->
+  <section id="controls">
+    <p class="section-label">Xbox Controller</p>
+    <h2>Controls</h2>
+    <p>These are the default Xbox controller bindings. You can remap them in-game under <strong>Settings → Controls</strong>. When playing on PC with an Xbox pad, plug it in before launching the game — Enlisted should auto-detect it.</p>
+
+    <h3>Movement & Combat</h3>
+    <div class="controls-grid">
+      <div class="ctrl-row"><span class="btn-chip btn-lb">LB</span><span class="ctrl-label">Throw grenade / cycle grenade type</span></div>
+      <div class="ctrl-row"><span class="btn-chip btn-lt">LT</span><span class="ctrl-label">Aim down sights (ADS)</span></div>
+      <div class="ctrl-row"><span class="btn-chip btn-rb">RB</span><span class="ctrl-label">— (context dependent)</span></div>
+      <div class="ctrl-row"><span class="btn-chip btn-rt">RT</span><span class="ctrl-label">Shoot / fire weapon</span></div>
+      <div class="ctrl-row"><span class="btn-chip btn-a">A</span><span class="ctrl-label">Jump / Hold to reload</span></div>
+      <div class="ctrl-row"><span class="btn-chip btn-b">B</span><span class="ctrl-label">Crouch / Hold to crawl (prone)</span></div>
+      <div class="ctrl-row"><span class="btn-chip btn-x">X</span><span class="ctrl-label">Reload / Interact / Pick up weapon</span></div>
+      <div class="ctrl-row"><span class="btn-chip btn-y">Y</span><span class="ctrl-label">Cycle main weapon / Hold to cancel AI orders</span></div>
+    </div>
+
+    <h3>Squad & Map</h3>
+    <div class="controls-grid">
+      <div class="ctrl-row"><span class="btn-chip btn-dp">D-Pad ↑</span><span class="ctrl-label">Binoculars (tap) / mark enemy (LB + ↑)</span></div>
+      <div class="ctrl-row"><span class="btn-chip btn-dp">D-Pad ←</span><span class="ctrl-label">Weapon slot 3</span></div>
+      <div class="ctrl-row"><span class="btn-chip btn-dp">D-Pad →</span><span class="ctrl-label">Weapon slot 4 (Hold: switch soldier)</span></div>
+      <div class="ctrl-row"><span class="btn-chip btn-dp">D-Pad ↓</span><span class="ctrl-label">Special weapon (engineer tool, etc.)</span></div>
+      <div class="ctrl-row"><span class="btn-chip btn-sys">Menu</span><span class="ctrl-label">Hold: full menu / Tap: scoreboard</span></div>
+      <div class="ctrl-row"><span class="btn-chip btn-sys">Touchpad/View</span><span class="ctrl-label">Tap: minimap / Hold: full briefing map</span></div>
+    </div>
+
+    <h3>Advanced Inputs</h3>
+    <div class="controls-grid">
+      <div class="ctrl-row"><span class="btn-chip btn-sys">L3 (click)</span><span class="ctrl-label">Sprint / Hold breath while aiming</span></div>
+      <div class="ctrl-row"><span class="btn-chip btn-sys">R3 (click)</span><span class="ctrl-label">Melee attack</span></div>
+      <div class="ctrl-row"><span class="btn-chip btn-lt" style="font-size:9px">LT + R3</span><span class="ctrl-label">Mount weapon on surface</span></div>
+      <div class="ctrl-row"><span class="btn-chip btn-lt" style="font-size:9px">RT + LT</span><span class="ctrl-label">Dodge / quick roll</span></div>
+      <div class="ctrl-row"><span class="btn-chip btn-dp" style="font-size:9px">LB + D-Pad ↑</span><span class="ctrl-label">Mark enemy on map</span></div>
+    </div>
+
+    <div class="callout tip">
+      <div class="callout-head tip">🟩 PC + controller tip</div>
+      <p>On PC, holding D-Pad Right switches between your living squad soldiers without waiting for one to die. This is your most important button — practice it. Swapping to a different soldier mid-firefight is a core survival skill.</p>
+    </div>
+  </section>
+
+  <!-- YOUR SQUAD -->
+  <section id="squads">
+    <p class="section-label">Squad Mechanics</p>
+    <h2>Understanding Your Squad</h2>
+    <p>Before entering a match, you load out squads from the main menu. Each squad is a group of soldiers (typically 3–6) of a specific type — infantry, engineers, snipers, tank crew, etc. You can bring multiple squads per match, and you cycle between them via the respawn screen when all soldiers in one squad are wiped.</p>
+
+    <div class="callout">
+      <div class="callout-head info">⬛ What "your squad" means in battle</div>
+      <p>In the actual match, you personally control one soldier from one of your squads. The others in your squad follow you as AI. You give them simple orders. When your soldier dies, you immediately take control of another surviving squadmate. Only when the whole squad is gone does the respawn screen appear.</p>
+    </div>
+
+    <h3>Managing the AI in Your Squad</h3>
+    <ul class="steps">
+      <li>
+        <div>
+          <div class="step-title">Follow order</div>
+          <p>Tap the D-Pad ↑ to order your squad to <strong>follow you and attack</strong>. Use this most of the time — keeps them near you and useful.</p>
+        </div>
+      </li>
+      <li>
+        <div>
+          <div class="step-title">Hold position</div>
+          <p>Long-press D-Pad ↑ while looking at a location to <strong>order your squad to defend that position</strong>. Good for covering an objective while you push forward.</p>
+        </div>
+      </li>
+      <li>
+        <div>
+          <div class="step-title">Switch to a squadmate</div>
+          <p>Hold D-Pad → to <strong>instantly take control of a different alive soldier</strong> in your squad. Vital for switching to an engineer to build a rally point, or escaping a tight spot by becoming a different soldier on the other side of cover.</p>
+        </div>
+      </li>
+      <li>
+        <div>
+          <div class="step-title">Revive wounded soldiers</div>
+          <p>If a squadmate is downed (not dead yet), switch to your medic or approach them and press <strong>X</strong> to revive. Quick revives keep your squad strength up.</p>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <!-- SOLDIER CLASSES -->
+  <section id="classes">
+    <p class="section-label">Soldier Types</p>
+    <h2>Soldier Classes</h2>
+    <p>Each squad specialises in a soldier class. You'll unlock more as you level up, but as a new player you'll start with riflemen and basic infantry. Here's what each class does and why it matters:</p>
+
+    <div class="class-grid">
+      <div class="class-card engineer">
+        <div class="class-icon">🔧</div>
+        <div class="class-name">Engineer</div>
+        <div class="class-role">Builder / Support</div>
+        <div class="class-desc">Builds rally points, sandbags, machine gun nests, and barbed wire. The single most important class in the game.</div>
+        <span class="class-priority prio-must">Must have</span>
+      </div>
+      <div class="class-card assault">
+        <div class="class-icon">🔫</div>
+        <div class="class-name">Assaulter</div>
+        <div class="class-role">Close–Mid Range</div>
+        <div class="class-desc">Sub-machine guns and automatic rifles. Great for clearing buildings and close-quarters fighting around objectives.</div>
+        <span class="class-priority prio-high">Core squad</span>
+      </div>
+      <div class="class-card medic">
+        <div class="class-icon">➕</div>
+        <div class="class-name">Medic</div>
+        <div class="class-role">Healer / Support</div>
+        <div class="class-desc">Heals downed soldiers and places medkits for teammates to grab. Great in co-op — one of you playing medic is a huge advantage.</div>
+        <span class="class-priority prio-high">Core squad</span>
+      </div>
+      <div class="class-card mg">
+        <div class="class-icon">💥</div>
+        <div class="class-name">Machine Gunner</div>
+        <div class="class-role">Suppression</div>
+        <div class="class-desc">Light machine guns. Pin enemies down while your teammates advance. Mount the LMG on cover using LT + R3 for best accuracy.</div>
+        <span class="class-priority prio-med">Situational</span>
+      </div>
+      <div class="class-card sniper">
+        <div class="class-icon">🎯</div>
+        <div class="class-name">Sniper</div>
+        <div class="class-role">Long Range</div>
+        <div class="class-desc">Scoped rifles for long-range work. Useful for marking enemies (LB + D-Pad ↑). Less impactful than other classes in the chaotic early game.</div>
+        <span class="class-priority prio-med">Situational</span>
+      </div>
+      <div class="class-card radioman">
+        <div class="class-icon">📡</div>
+        <div class="class-name">Radioman</div>
+        <div class="class-role">Fire Support</div>
+        <div class="class-desc">Calls in artillery or air strikes on marked positions. Powerful but unlocked later. The call-in markers are set using binoculars (D-Pad ↑).</div>
+        <span class="class-priority prio-med">Unlock later</span>
+      </div>
+    </div>
+
+    <div class="callout">
+      <div class="callout-head info">⬛ New player recommendation</div>
+      <p>Your first priority should be unlocking an <strong>engineer</strong> and including one in every squad you bring into battle. Rally points built by engineers change everything — they give your whole team a forward spawn point that can swing a match. Engineers are the most impactful class at all skill levels.</p>
+    </div>
+  </section>
+
+  <!-- DEATH & RESPAWN -->
+  <section id="respawn">
+    <p class="section-label">When you die</p>
+    <h2>Death & Respawning</h2>
+    <p>This is where new players get confused most — and it's completely different from most shooters. Here's exactly what happens:</p>
+
+    <div class="respawn-box">
+      <h3>The Sequence When You Die</h3>
+      <ul class="steps">
+        <li>
+          <div>
+            <div class="step-title">Soldier goes down</div>
+            <p>Your currently-controlled soldier is killed. <strong>You don't go to the respawn screen yet.</strong> You immediately and automatically take control of the next living soldier in your squad.</p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <div class="step-title">Squad wipe</div>
+            <p>Only when <strong>every soldier in your current squad is dead</strong> do you see the respawn/squad selection screen. This is the moment to choose your next squad and spawn location.</p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <div class="step-title">Choose spawn point</div>
+            <p>On the respawn screen you'll see the map with available spawn points marked. These include: <strong>main base</strong> (always available, far back), <strong>captured points</strong> near the front, and critically — any <strong>rally points</strong> built by your team's engineers. Select one on the map.</p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <div class="step-title">Choose your next squad</div>
+            <p>Pick which of your available squads to deploy next. Each squad has a cooldown after being wiped, so you may be cycling between two or three. Pick the squad type that suits the situation — engineers if you need a rally point, assault if you need to push.</p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <div class="step-title">Spawn and rejoin</div>
+            <p>Once you confirm your spawn point and squad, you drop in with a full squad of AI soldiers. <strong>Survived soldiers from your squad carry forward</strong> — only dead ones are gone for the rest of the match.</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <h3>Rally Points — The Most Important Mechanic</h3>
+    <p>Rally points are temporary forward spawn points built by engineers. Instead of spawning back at the main base (which can be hundreds of metres from the action), you and your whole team can spawn at a rally point near the objective.</p>
+
+    <div class="callout">
+      <div class="callout-head info">⬛ Building a rally point</div>
+      <p>Switch to your engineer (Hold D-Pad →), press D-Pad ↓ to equip the construction hammer, then select "Rally Point" from the build menu. Place it <strong>50–80 metres from the objective</strong>, out of enemy sight. Enemies can destroy rally points, so build them behind cover or inside buildings. A good rally point can completely swing a battle — the whole team benefits, not just you.</p>
+    </div>
+
+    <div class="callout warning">
+      <div class="callout-head warn">⚠ Watch out</div>
+      <p>Enemy soldiers who get within a few metres of your rally point will destroy it. Listen for the notification sound and build a replacement quickly. Always keep your engineer alive to rebuild.</p>
+    </div>
+  </section>
+
+  <!-- CO-OP -->
+  <section id="coop">
+    <p class="section-label">Two-player squad</p>
+    <h2>Playing With a Friend</h2>
+    <p>Enlisted supports a player group system (up to 4 players) that lets you queue together, guaranteed to be placed on the same team. Here's everything you need to know:</p>
+
+    <div class="divider"><span class="divider-sym">How to Group Up</span></div>
+
+    <div class="coop-flow">
+      <div class="flow-step">
+        <div class="flow-num">1</div>
+        <div class="flow-content">
+          <div class="flow-title">Add each other in-game</div>
+          <p>From the main menu, look for the <strong>Contacts / Friends panel</strong> — it's the icon cluster in the <strong>bottom-right corner</strong> of the main screen. Tap it and search for your friend's in-game username (their Enlisted/Gaijin account name, not their Xbox Gamertag necessarily). Send an invite. They accept, and you're friends in-game.</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">2</div>
+        <div class="flow-content">
+          <div class="flow-title">Create a group</div>
+          <p>Once they're in your contacts list, select their name and choose <strong>"Invite to Group"</strong>. Alternatively, tap the <strong>"Add Player" (+) icon</strong> next to your own character to create a group slot and invite from there. Your group can hold up to <strong>4 players total</strong>.</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">3</div>
+        <div class="flow-content">
+          <div class="flow-title">Check crossplay settings</div>
+          <p>If one of you is on PC and the other on Xbox, make sure <strong>crossplay is enabled</strong>. On Xbox it can be toggled off; on PC it cannot be disabled. If you can't find each other, ask the Xbox player to check their crossplay setting in the game options.</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">4</div>
+        <div class="flow-content">
+          <div class="flow-title">Queue together</div>
+          <p>The group leader selects the battle mode and hits Ready. <strong>You'll both be placed on the same team</strong>, but in Enlisted you each command your own separate squads — you're not in the same "squad" in a CoD sense. You're allies fighting side by side, each leading their own AI fire team.</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">5</div>
+        <div class="flow-content">
+          <div class="flow-title">Play a match first if the + button is missing</div>
+          <p>Some players report that the "Invite to Group" button only appears after completing at least one match. If you can't see the invite option, each play one solo round first, then try again.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"><span class="divider-sym">Staying Together In-Match</span></div>
+
+    <p>Once you're in a match together, staying close takes coordination because you're each running your own squad. Here's what works:</p>
+
+    <div class="tips-list">
+      <div class="tip-item">
+        <div class="tip-icon">📍</div>
+        <div class="tip-text"><strong>Spawn on the same rally point.</strong> When you both die and hit the respawn screen, select the same rally point or captured point on the map. This is the primary way to stay together. If your friend built a rally point, spawn on it — you'll both drop in roughly the same area.</div>
+      </div>
+      <div class="tip-item">
+        <div class="tip-icon">🔧</div>
+        <div class="tip-text"><strong>One of you should prioritise engineer.</strong> That player's job is to build rally points near the objective while the other pushes. This is the strongest co-op role split: one assaults, one supports with builds and rally points.</div>
+      </div>
+      <div class="tip-item">
+        <div class="tip-icon">🗺️</div>
+        <div class="tip-text"><strong>Use the map to meet up.</strong> Hold the View/Touchpad button to open the full map. You can see all allied players including your friend. Use this after spawning to figure out where they are and which direction to move.</div>
+      </div>
+      <div class="tip-item">
+        <div class="tip-icon">📢</div>
+        <div class="tip-text"><strong>Mark enemies for each other.</strong> Press <strong>LB + D-Pad ↑</strong> while aiming at an enemy to place a marker visible to your whole team. This is essential in co-op — call out tanks, snipers in windows, or enemy positions your friend might not see.</div>
+      </div>
+      <div class="tip-item">
+        <div class="tip-icon">💊</div>
+        <div class="tip-text"><strong>Coordinate classes.</strong> If one of you runs an assault squad and the other runs an engineer squad, you cover all the bases. Engineer builds rally points and fortifications; assault pushes objectives. Avoid both running identical squads.</div>
+      </div>
+      <div class="tip-item">
+        <div class="tip-icon">⚠️</div>
+        <div class="tip-text"><strong>You can't be in the same literal squad.</strong> Each player controls their own squad of AI bots. You will always be two separate squad leaders on the same team — this is how Enlisted works by design. The "play together" element is about being on the same team, communicating, and coordinating objectives.</div>
+      </div>
+    </div>
+
+    <div class="callout tip">
+      <div class="callout-head tip">🟩 Best co-op strategy for new players</div>
+      <p>Stick to <strong>Conquest mode</strong> and pick the same objective to attack or defend. Push together, stay within 50 metres of each other, and use voice chat if you can. Mark everything. When both of you die simultaneously, choose the <strong>same spawn point</strong> so you drop in together and move out together.</p>
+    </div>
+
+    <h3>Crossplay: PC vs Xbox</h3>
+    <div class="platform-grid">
+      <div class="platform-card">
+        <div class="platform-name">PC (Steam)</div>
+        <div class="platform-note">Crossplay always on. Use Gaijin/Enlisted username to add friends. Xbox pad fully supported.</div>
+      </div>
+      <div class="platform-card">
+        <div class="platform-name">Xbox</div>
+        <div class="platform-note">Crossplay can be toggled. If you can't find a PC friend, check this setting in Game Options → Network.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMBAT TIPS -->
+  <section id="tips">
+    <p class="section-label">Field wisdom</p>
+    <h2>Combat Tips for New Players</h2>
+
+    <div class="tips-list">
+      <div class="tip-item">
+        <div class="tip-icon">🏃</div>
+        <div class="tip-text"><strong>Never cross open ground standing up.</strong> Even basic rifles are one-shot kills at most ranges. Sprint in a zigzag, use smoke grenades, or don't cross at all — find a route with cover. Crawling makes you much harder to spot.</div>
+      </div>
+      <div class="tip-item">
+        <div class="tip-icon">🔄</div>
+        <div class="tip-text"><strong>Swap soldiers aggressively.</strong> If you take damage, immediately switch to another squadmate (Hold D-Pad →). Your AI will auto-use a medkit on your injured soldier while you're not controlling them. This is a huge free heal mechanic that most new players miss.</div>
+      </div>
+      <div class="tip-item">
+        <div class="tip-icon">🎯</div>
+        <div class="tip-text"><strong>Always aim down sights before shooting (LT).</strong> Hip-fire in Enlisted is very inaccurate at anything beyond a few metres. Always ADS unless an enemy is literally in your face.</div>
+      </div>
+      <div class="tip-item">
+        <div class="tip-icon">🏗️</div>
+        <div class="tip-text"><strong>Build a rally point within the first two minutes.</strong> Before anything else, if you have an engineer, find a covered spot 50–80 metres behind the nearest objective and build a rally point. This will benefit your entire team for the whole match.</div>
+      </div>
+      <div class="tip-item">
+        <div class="tip-icon">💡</div>
+        <div class="tip-text"><strong>Use lean angles with your buildings.</strong> On controller, when behind cover you can mount your weapon (LT + R3) on a wall edge or sandbag. This lets you shoot with significantly reduced exposure — only your gun pokes out.</div>
+      </div>
+      <div class="tip-item">
+        <div class="tip-icon">🪖</div>
+        <div class="tip-text"><strong>Stay on the objective.</strong> Points are captured by presence. Even standing near a capture point scores you XP and progress. Too many new players fight 100 metres away from the point — be on it, even if that means taking risks.</div>
+      </div>
+      <div class="tip-item">
+        <div class="tip-icon">🔫</div>
+        <div class="tip-text"><strong>Pick up weapons from dead enemies.</strong> Press X when near a fallen soldier's weapon to grab it. If an enemy had a better gun than yours, take it. Your AI squadmates can also pick up weapons — order them to an area and they may grab gear themselves.</div>
+      </div>
+      <div class="tip-item">
+        <div class="tip-icon">🗂️</div>
+        <div class="tip-text"><strong>Spend time in the main menu.</strong> The upgrade and squad management system is deep. After each match, invest your XP and currency into upgrading your primary squads. Levelling up soldiers unlocks perks that make a real difference in-match.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FIRST MATCH -->
+  <section id="first-match">
+    <p class="section-label">Getting started</p>
+    <h2>Your First Match — Step by Step</h2>
+    <p>Before you queue for your first real game, here's a quick-start path:</p>
+
+    <ul class="steps">
+      <li>
+        <div>
+          <div class="step-title">Play the tutorial</div>
+          <p>Enlisted has a short interactive tutorial (unlocked from the main menu) covering basic movement, shooting, and squad controls. Do it — takes 10 minutes and answers a lot of "how do I..." questions.</p>
+        </div>
+      </li>
+      <li>
+        <div>
+          <div class="step-title">Set up your squads in the hangar</div>
+          <p>From the main menu, go to your squad loadout. Equip 2–3 squads to bring into battle. Make sure at least one contains an engineer. Check that your soldiers have weapons equipped and aren't empty slots.</p>
+        </div>
+      </li>
+      <li>
+        <div>
+          <div class="step-title">Select Conquest mode</div>
+          <p>Hit Battle from the main menu, select Squads / Conquest, and queue. Conquest is the most beginner-friendly mode with clear objectives and a steady pace.</p>
+        </div>
+      </li>
+      <li>
+        <div>
+          <div class="step-title">First 90 seconds: find cover and build</div>
+          <p>As soon as you spawn, switch to your engineer (Hold D-Pad →), move out of spawn but not too far forward, find a covered position out of direct enemy line of sight, and build a rally point. Then switch back to your infantry and push the nearest objective.</p>
+        </div>
+      </li>
+      <li>
+        <div>
+          <div class="step-title">Stay on the objective</div>
+          <p>Move toward the nearest capture point. Stay in cover, crawl if needed, and keep your squad following you (D-Pad ↑). The objective lights up your HUD — keep pushing toward it.</p>
+        </div>
+      </li>
+      <li>
+        <div>
+          <div class="step-title">When your squad is wiped</div>
+          <p>You'll see the respawn screen. Take a breath — look at the map, find a spawn point near the action (ideally a rally point), choose your next squad, and confirm. You'll drop back in within seconds.</p>
+        </div>
+      </li>
+    </ul>
+
+    <div class="callout tip">
+      <div class="callout-head tip">🟩 Final tip</div>
+      <p>Your first few matches will be chaotic — that's completely normal. Focus on <strong>not dying in the open</strong>, <strong>building rally points</strong>, and <strong>staying near objectives</strong>. Everything else comes with time. The squad AI does a surprising amount of work for you while you're learning the map and flow. Enjoy it.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <strong>Enlisted Field Manual</strong> &nbsp;·&nbsp; Unofficial newbie guide &nbsp;·&nbsp; Not affiliated with Darkflow Software or Gaijin Entertainment &nbsp;·&nbsp; Free to Play on PC & Xbox
+</footer>
+
+</body>
+</html>

@@ -22,6 +22,11 @@
     --border2: #2a3848;
     --blue: #5ba3d9;
     --green: #6bcf7f;
+    --olive: #8a9a4a;
+    --olive-light: #b0c060;
+    --olive-dim: rgba(138,154,74,0.12);
+    --khaki: #c8b460;
+    --khaki-dim: rgba(200,180,96,0.12);
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -310,7 +315,11 @@
     left: 0;
     width: 120px;
     height: 1px;
-    background: var(--gold);
+    background: var(--header-accent, var(--gold));
+  }
+
+  .game-header-enlisted {
+    --header-accent: var(--olive-light);
   }
 
   .game-icon {
@@ -568,6 +577,41 @@
     border: 1px dashed var(--border2);
   }
 
+  /* ── ENLISTED CARD VARIANT ── */
+  .guide-card-enlisted:hover {
+    border-color: rgba(138,154,74,0.55) !important;
+  }
+
+  .guide-card-enlisted:hover::before {
+    background: linear-gradient(to right, var(--olive-light), var(--khaki), transparent) !important;
+    opacity: 1;
+  }
+
+  .guide-card-enlisted:hover::after {
+    background: radial-gradient(ellipse at top left, rgba(138,154,74,0.06) 0%, transparent 60%) !important;
+    opacity: 1;
+  }
+
+  .card-arrow-enlisted { color: var(--olive-light); }
+
+  .badge-enlisted {
+    background: rgba(138,154,74,0.1);
+    color: var(--olive-light);
+    border: 1px solid rgba(138,154,74,0.35);
+  }
+
+  .ai-source-claude-enlisted {
+    color: var(--olive-light);
+    background: rgba(138,154,74,0.08);
+    border-left-color: var(--olive-light);
+  }
+
+  .ai-source-claude-enlisted .ai-source-dot { background: var(--olive-light); }
+
+  .game-header-enlisted::after {
+    background: var(--olive-light) !important;
+  }
+
   /* ── FOOTER ── */
   .footer {
     border-top: 1px solid var(--border);
@@ -620,7 +664,7 @@
 
   <!-- HERO -->
   <section class="hero">
-    <div class="hero-eyebrow">// Guardian Field Manuals //</div>
+    <div class="hero-eyebrow">// Gaming Field Manuals //</div>
     <div class="hero-name">Alex's</div>
     <h1 class="hero-title">
       Gaming
@@ -746,7 +790,86 @@
 
       </div>
     </div>
-    <!-- end game block -->
+    <!-- end destiny 2 game block -->
+
+    <!-- ENLISTED -->
+    <div class="game-block">
+      <div class="game-header game-header-enlisted" style="--gold: var(--olive-light);">
+        <div class="game-icon" style="background: var(--olive-dim); border-color: rgba(138,154,74,0.3);">🪖</div>
+        <div class="game-info">
+          <div class="game-name" style="color: var(--olive-light);">Enlisted</div>
+          <div class="game-tag">// Squad Shooter · WWII · Co-Op · Free to Play //</div>
+        </div>
+      </div>
+
+      <div class="cards-grid">
+
+        <!-- Enlisted Newbie Guide -->
+        <a class="guide-card guide-card-enlisted" href="enlisted-guide.html">
+          <div class="card-top">
+            <span class="card-badge badge-enlisted">Beginner</span>
+            <span class="card-icon">🪖</span>
+          </div>
+          <div class="card-body">
+            <div class="ai-source ai-source-claude ai-source-claude-enlisted">
+              <span class="ai-source-dot"></span>
+              Claude &mdash; Anthropic
+            </div>
+            <div class="card-title">Newbie Field Manual</div>
+            <div class="card-desc">Everything two new players need to jump in together. Covers the squad-of-AI system, Xbox controller bindings, how death and respawning actually works, rally points, and how to group up and stay together.</div>
+            <div class="card-meta">
+              <div class="card-tags">
+                <span class="card-tag">Xbox</span>
+                <span class="card-tag">Co-Op</span>
+                <span class="card-tag">Squads</span>
+                <span class="card-tag">Respawn</span>
+              </div>
+              <span class="card-arrow card-arrow-enlisted">→</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Placeholder -->
+        <div class="guide-card coming-soon">
+          <div class="card-top">
+            <span class="coming-label">Coming Soon</span>
+            <span class="card-icon">🔧</span>
+          </div>
+          <div class="card-body">
+            <div class="card-title">Advanced Squad Guide</div>
+            <div class="card-desc">Engineer builds, rally point strategy, class synergies, and how to push objectives effectively in Conquest and Invasion modes.</div>
+            <div class="card-meta">
+              <div class="card-tags">
+                <span class="card-tag">Engineers</span>
+                <span class="card-tag">Strategy</span>
+                <span class="card-tag">Classes</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Placeholder -->
+        <div class="guide-card coming-soon">
+          <div class="card-top">
+            <span class="coming-label">Coming Soon</span>
+            <span class="card-icon">🚗</span>
+          </div>
+          <div class="card-body">
+            <div class="card-title">Vehicles & Armour Guide</div>
+            <div class="card-desc">How to drive and fight in tanks and APCs, crew roles, anti-tank tactics, and mobile rally point strategy.</div>
+            <div class="card-meta">
+              <div class="card-tags">
+                <span class="card-tag">Tanks</span>
+                <span class="card-tag">APCs</span>
+                <span class="card-tag">Crew</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+    <!-- end enlisted game block -->
 
   </section>
 
@@ -756,8 +879,8 @@
       <div class="footer-logo">Alex's <span>Gaming Guides</span></div>
       <div class="footer-note">
         Fan-made guides for friends.<br>
-        Not affiliated with Bungie or any game publisher.<br>
-        // Good luck out there, Guardian //
+        Not affiliated with Bungie, Darkflow Software, or any game publisher.<br>
+        // Good luck out there //
       </div>
     </div>
   </footer>
